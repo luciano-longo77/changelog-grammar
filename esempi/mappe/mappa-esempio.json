@@ -1,0 +1,5 @@
+{
+ "_nota": "Esempio, non valore predefinito: ogni mappatura è una decisione di chi cura l'edizione e va registrata come tale. Una chiave assente lascia la voce senza tipo: qui, per esempio, Changed, Removed e Deprecated di Keep a Changelog e docs, refactor, chore di Conventional Commits, perché il tipo dipende da che cosa la voce fa.",
+ "conventional-commits": {"feat": "aggiunta", "fix": "correzione", "test": "controllo"},
+ "keep-a-changelog": {"Added": "aggiunta", "Fixed": "correzione", "Security": "correzione"}
+}

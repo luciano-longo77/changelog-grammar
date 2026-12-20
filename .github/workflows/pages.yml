@@ -1,0 +1,37 @@
+# Pubblica la pagina (pagina/) su GitHub Pages.
+# Non è attivo: parte solo a mano (Actions → pagina → Run workflow), dopo aver scelto
+# Settings → Pages → Source: GitHub Actions. Per pubblicare a ogni push su main, aggiungere
+#   push:
+#     branches: [main]
+# sotto «on».
+name: pagina
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -X utf8 -m unittest discover -s tests
+        env:
+          RICHIEDI_SAXON: "1"
+      - run: python -X utf8 pagina/costruisci.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

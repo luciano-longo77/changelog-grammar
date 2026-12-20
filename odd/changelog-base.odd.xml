@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Grammatica del change log TEI. Grado base</title>
+        <author>Luciano Longo</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>Proposta, dicembre 2026. Licenza CC BY 4.0.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Nato digitale.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Il grado base restringe gli elementi TEI del registro senza aggiungerne di nuovi.
+        Ogni voce dichiara identificatore, data, agente e tipo; ogni voce sta in una release
+        chiusa e numerata oppure nella lista aperta delle voci non ancora rilasciate; il numero
+        della release si calcola dai tipi delle voci che contiene, a partire da 0.0.0, e il numero
+        dell'ultima release coincide con quello dichiarato in editionStmt.</p>
+      <schemaSpec ident="changelogBase" start="TEI" prefix="tei_" docLang="it">
+        <moduleRef key="tei"/>
+        <moduleRef key="core"/>
+        <moduleRef key="header"/>
+        <moduleRef key="textstructure"/>
+        <moduleRef key="transcr"/>
+        <moduleRef key="linking"/>
+        <elementSpec ident="change" mode="change">
+          <constraintSpec ident="voce-identificata" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change">
+                <sch:assert test="@xml:id">Ogni voce del registro ha un identificatore (xml:id), che permette al testo di puntarvi con @change.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="when" mode="change" usage="req"/>
+            <attDef ident="who" mode="change" usage="req"/>
+            <attDef ident="type" mode="change" usage="req">
+              <valList type="closed" mode="add">
+                <valItem ident="decisione">
+                  <desc xml:lang="it">cambia il testo costituito o un criterio editoriale; apre una versione maggiore</desc>
+                </valItem>
+                <valItem ident="aggiunta">
+                  <desc xml:lang="it">aggiunge parti nuove senza cambiare criteri; apre una versione minore</desc>
+                </valItem>
+                <valItem ident="correzione">
+                  <desc xml:lang="it">corregge un errore rispetto a criteri già decisi</desc>
+                </valItem>
+                <valItem ident="manutenzione">
+                  <desc xml:lang="it">operazione meccanica sul file, descritta in forma eseguibile</desc>
+                </valItem>
+                <valItem ident="controllo">
+                  <desc xml:lang="it">verifica o validazione che non cambia il contenuto</desc>
+                </valItem>
+                <valItem ident="dichiarazione">
+                  <desc xml:lang="it">dichiara un limite, una misura o un cambiamento di metodo</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+        <elementSpec ident="listChange" mode="change">
+          <constraintSpec ident="release-forma" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc/tei:listChange[@type='release']">
+                <sch:assert test="matches(@n, '^\d+\.\d+\.\d+$')">La release dichiara in @n un numero nella forma maggiore.minore.correzione.</sch:assert>
+                <sch:assert test="tei:desc/tei:date/@when">La release dichiara la data di chiusura in desc/date/@when.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="release-numero" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc/tei:listChange[@type='release'][matches(@n, '^\d+\.\d+\.\d+$')]">
+                <!-- la prima release si confronta con 0.0.0 (decisione 0.7) -->
+                <sch:let name="prec" value="(following-sibling::tei:listChange[@type='release'][1]/@n, '0.0.0')[1]"/>
+                <sch:let name="v" value="for $x in tokenize(@n, '\.') return xs:integer($x)"/>
+                <sch:let name="p" value="for $x in tokenize($prec, '\.') return xs:integer($x)"/>
+                <sch:assert test="if (tei:change[@type='decisione']) then ($v[1] eq $p[1] + 1 and $v[2] eq 0 and $v[3] eq 0) else if (tei:change[@type='aggiunta']) then ($v[1] eq $p[1] and $v[2] eq $p[2] + 1 and $v[3] eq 0) else ($v[1] eq $p[1] and $v[2] eq $p[2] and $v[3] eq $p[3] + 1)">Il numero della release <sch:value-of select="@n"/> deve corrispondere ai tipi delle voci che contiene (release precedente <sch:value-of select="$prec"/>).</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="add">
+                <valItem ident="release">
+                  <desc xml:lang="it">versione chiusa, numerata e citabile del registro</desc>
+                </valItem>
+                <valItem ident="aperta">
+                  <desc xml:lang="it">voci registrate e non ancora rilasciate</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+        <elementSpec ident="revisionDesc" mode="change">
+          <constraintSpec ident="registro-in-release" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc">
+                <sch:assert test="every $c in tei:change satisfies false()">Le voci non stanno sciolte nel registro: ciascuna appartiene a una release o alla lista aperta.</sch:assert>
+                <sch:assert test="count(tei:listChange[@type='aperta']) le 1">Il registro ha al massimo una lista aperta.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="release-edizione" scheme="schematron">
+            <constraint>
+              <!-- le release stanno dalla più recente alla più antica: l'ultima è la prima del registro -->
+              <sch:rule context="tei:revisionDesc[tei:listChange[@type='release']]">
+                <sch:let name="ultima" value="tei:listChange[@type='release'][1]/@n"/>
+                <sch:assert test="ancestor::tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/@n = $ultima">Il numero dell'ultima release (<sch:value-of select="$ultima"/>) deve coincidere con edition/@n in editionStmt.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+        </elementSpec>
+      </schemaSpec>
+    </body>
+  </text>
+</TEI>

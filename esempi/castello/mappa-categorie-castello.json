@@ -1,0 +1,9 @@
+{
+ "_nota": "Proposta: collocazione delle 42 categorie di fase del Castello sotto le sei categorie superiori della grammatica. La tabella è una decisione unica, da registrare a sua volta come voce del registro.",
+ "decisione": ["fase-criteri-ecdotici","fase-definizione-mani","fase-modello-strutturale","fase-categorie-semantiche","fase-livelli-esposizione","fase-stabilizzazione-modello","fase-precisione-metodologica","fase-chiarificazione-epistemica","fase-stabilizzazione-IA"],
+ "aggiunta": ["fase-ricerca-materiale","fase-impostazione-header","fase-impostazione-text","fase-analisi-strutturale","fase-mappatura-glosse","fase-poc-digitale","fase-prova-annotazione","fase-annotazione-campione","fase-poc-aggiornato","fase-prototipo-finale"],
+ "correzione": ["fase-revisione-header","fase-revisione-struttura","fase-revisione-poc","fase-revisione-integrale","fase-precisione-materiale","fase-chiarificazione-espositiva","fase-consolidamento-app"],
+ "manutenzione": ["fase-armonizzazione-xml","fase-riorganizzazione-tassonomie","fase-normalizzazione-ana","fase-riordino-cronologico","fase-normalizzazione-tag","fase-armonizzazione-header","fase-armonizzazione-terminologica","fase-stabilizzazione-sistema"],
+ "controllo": ["fase-validazione-tassonomia","fase-validazione-semantica","fase-verifica-campione","fase-validazione-esempio","fase-validazione-esempi","fase-quality-assurance"],
+ "dichiarazione": ["fase-documentazione-processo","fase-consolidamento-documento"]
+}

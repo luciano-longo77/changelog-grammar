@@ -1,0 +1,12 @@
+Note di lavoro sull'edizione
+
+2026-04-02
+- Aggiunte le note di commento al capitolo 3 (#cap3).
+- feat: indice dei nomi
+- controllo(): verificate le date delle lettere
+  contro il registro del protocollo.
+
+3 aprile 2026: corretta la trascrizione del f. 12r. Mario Rossi
+
+Riunione con il gruppo: si rinvia la revisione
+della seconda parte.

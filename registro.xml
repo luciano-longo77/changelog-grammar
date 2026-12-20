@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Registro delle decisioni del repository, tenuto secondo la grammatica stessa (grado base).
+     Valida con: py -3.13 -X utf8 scripts/valida.py base registro.xml -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>changelog-grammar. Registro delle decisioni del repository</title>
+        <author>Luciano Longo</author>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.0.0"/>
+      </editionStmt>
+      <publicationStmt>
+        <p>Licenza CC BY 4.0.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Nato digitale.</p>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="llongo">
+            <persName>Luciano Longo</persName>
+            <idno type="ORCID">https://orcid.org/0009-0005-7557-7546</idno>
+          </person>
+        </listPerson>
+        <listOrg>
+          <org xml:id="claude" type="automatico">
+            <orgName>Claude (Anthropic), assistente di programmazione: scrive i file su indicazione di Luciano Longo, che ne decide i criteri e ne valida il risultato</orgName>
+          </org>
+          <org xml:id="antigravity" type="automatico">
+            <orgName>Antigravity (Google, modello Gemini), assistente di programmazione: scrive i file su indicazione di Luciano Longo, che ne decide i criteri e ne valida il risultato</orgName>
+          </org>
+        </listOrg>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <listChange type="release" n="1.0.0" corresp="https://github.com/luciano-longo77/changelog-grammar/releases/tag/v1.0.0">
+        <desc>Release <date when="2026-12-19">2026-12-19</date></desc>
+        <change xml:id="ch-2026-12-20-2" when="2026-12-20" who="#llongo" type="controllo">Controllo
+          delle correzioni di ch-2026-12-20: confronto file per file con la copia del 20 dicembre
+          (13 file cambiati, nessun altro toccato) e 47 prove su 47 riuscite, controprova con Saxon
+          compresa.</change>
+        <change xml:id="ch-2026-12-20" when="2026-12-20" who="#antigravity" type="correzione">Correzione
+          dei difetti emersi dalla revisione del 19 dicembre su ingressi non coperti dalle prove:
+          esegui_registro.py (puntatori solo con «#»; sostituisci-valore e rimuovi-valore respinti su
+          xml:id), valida.py (sch:name con prefisso; variabili per nome intero), genera_voce.py (piedi
+          solo dopo la riga vuota e con le otto chiavi; uso mostrato senza documento),
+          converti_libero.py (titolo e data con «##»; release senza voci; email dell'agente),
+          converti_tei.py (xml:id già presenti; voce senza @when), odd2sch.py (solo valList chiuse),
+          pagina/app.js (rilascio del proxy); in docs/regole.md la lista aperta in cima. Una prova
+          nuova per ogni correzione.</change>
+        <change xml:id="ch-2026-12-19-19" when="2026-12-19" who="#claude" type="aggiunta">Preparazione del
+          deposito (F8): CITATION.cff per Zenodo con l'articolo come riferimento in preparazione,
+          docs/pubblicazione.md con i passi della pubblicazione, nota sulle versioni di lxml e sulla
+          versione 4.12.0 delle Guidelines TEI nel README.</change>
+        <change xml:id="ch-2026-12-19-18" when="2026-12-19" who="#claude" type="aggiunta">Interfaccia nel
+          browser (F6): pagina in italiano con la palette del sito (blu notte e oro), Pyodide da
+          cdn.jsdelivr.net, elementpath servito dal sito; pagina/ponte.py dà le stesse uscite della riga di
+          comando. Workflow pages.yml pronto ma solo manuale. Provata in Edge con playwright-core.</change>
+        <change xml:id="ch-2026-12-19-17" when="2026-12-19" who="#llongo" type="decisione">Il README e la
+          pagina avvertono che i numeri di versione di un change log esterno si confrontano con la
+          numerazione della grammatica (§5.5), diversa da quella del software: lo scarto di release-numero è
+          atteso.</change>
+        <change xml:id="ch-2026-12-19-16" when="2026-12-19" who="#claude" type="aggiunta">Ingresso
+          deterministico (F5): converti_libero.py legge l'uscita di git log, Keep a Changelog, Conventional
+          Commits, txt e md e scrive un documento TEI minimo completo; il tipo viene solo dalla sintassi della
+          voce o da una tabella data da chi converte, e il rapporto nomina la regola di ogni tipo. Prove:
+          un caso per formato, riconversione identica, controprova con Saxon obbligatoria provata senza
+          saxonche.</change>
+        <change xml:id="ch-2026-12-19-15" when="2026-12-19" who="#llongo" type="decisione">Le tabelle dei
+          tipi per l'ingresso libero sono distribuite solo come esempi: nessuna è predefinita, perché ogni
+          mappatura è una decisione (decisione 0.12).</change>
+        <change xml:id="ch-2026-12-19-14" when="2026-12-19" who="#claude" type="aggiunta">Script di
+          trasformazione (F4): genera_voce.py con data e agente dal registro di Git, converti_tei.py con
+          tabella di mappatura e converti_castello.py come sua configurazione, prova_negativa.py senza
+          percorsi fissi, esecuzione della correzione locale in esegui_registro.py; prove dei numeri
+          dell'articolo (8 errori su 8; 22, 3, 0; release 1.0.0 di 76 voci e 2.0.0 di 27; fig. 24 → fig. 22;
+          registro invariato dopo l'esecuzione).</change>
+        <change xml:id="ch-2026-12-19-13" when="2026-12-19" who="#llongo" type="decisione">In CI la
+          controprova con Saxon è obbligatoria (RICHIEDI_SAXON=1); in locale resta facoltativa.</change>
+        <change xml:id="ch-2026-12-19-12" when="2026-12-19" who="#claude" type="aggiunta">Prove delle
+          regole (F3): un caso negativo per ogni regola, controprova con Saxon su tutti i casi e sul
+          Castello, verifica dei contesti, copia unica della testata del Castello al commit 48f8e53 con
+          converti_castello.py; calcolo unico dei percorsi assoluti in valida.py (Castello al grado
+          complesso: 0,5 s in CPython, meno di 3,2 s in Pyodide).</change>
+        <change xml:id="ch-2026-12-19-11" when="2026-12-19" who="#llongo" type="decisione">I messaggi
+          delle regole nuove usano la forma normativa («deve coincidere», «deve comparire»), non
+          l'indicativo.</change>
+        <change xml:id="ch-2026-12-19-10" when="2026-12-19" who="#llongo" type="decisione">L'operazione
+          di manutenzione deve dichiarare il valore d'arrivo (item n="a"), salvo la rimozione di un
+          valore (§5.2; §5.6, seconda obiezione).</change>
+        <change xml:id="ch-2026-12-19-9" when="2026-12-19" who="#claude" type="aggiunta">Prima stesura
+          della specifica (F1-F2): licenze, README, CITATION.cff, ODD completati secondo le decisioni
+          0.1-0.7, schemi Schematron compilati, valida.py con il controllo dei rinvii, docs/regole.md,
+          prove della specifica.</change>
+        <change xml:id="ch-2026-12-19-8" when="2026-12-19" who="#llongo" type="decisione">Ordine di
+          esecuzione delle manutenzioni a parità di data.
+          <list type="motivazione">
+            <item n="questione">In quale verso si legge la «posizione della voce nel registro» (§5.6)?</item>
+            <item n="opzione">Dall'alto verso il basso, nell'ordine del documento.</item>
+            <item n="opzione" ana="#scelta">Dal basso verso l'alto, perché il registro elenca le voci dalla più recente alla più antica.</item>
+            <item n="criterio">L'esecuzione segue l'ordine in cui le voci sono state registrate.</item>
+          </list>
+        </change>
+        <change xml:id="ch-2026-12-19-7" when="2026-12-19" who="#llongo" type="decisione">La numerazione
+          delle release parte da 0.0.0 e la regola controlla anche la prima release.</change>
+        <change xml:id="ch-2026-12-19-6" when="2026-12-19" who="#llongo" type="decisione">Il numero
+          dell'ultima release coincide con edition/@n in editionStmt (§5.6, quarta obiezione): regola
+          Schematron del grado base.</change>
+        <change xml:id="ch-2026-12-19-5" when="2026-12-19" who="#llongo" type="decisione">La motivazione
+          indica esattamente un'opzione scelta (ana="#scelta"); la violazione è un avvertimento, come
+          l'assenza della motivazione (§5.4).</change>
+        <change xml:id="ch-2026-12-19-4" when="2026-12-19" who="#llongo" type="decisione">La tabella di
+          deprecazione resta in JSON accanto al documento; il controllo dei rinvii (§5.6) lo esegue
+          valida.py.</change>
+        <change xml:id="ch-2026-12-19-3" when="2026-12-19" who="#llongo" type="decisione">Il nome della
+          tassonomia «fase» è normativo; il formato dell'identificatore ch-AAAA-MM-GG[-n] è una
+          convenzione degli script, senza regola; il grado si dichiara solo come parametro dello strumento.</change>
+        <change xml:id="ch-2026-12-19-2" when="2026-12-19" who="#llongo" type="decisione">Il validatore
+          esegue lo Schematron con elementpath (puro Python), che gira anche nel browser con Pyodide;
+          Saxon resta come controprova. La prova preliminare F0 ha dato esiti identici sui due motori.</change>
+        <change xml:id="ch-2026-12-19" when="2026-12-19" who="#claude" type="aggiunta">Ripresi dal
+          pacchetto di lavoro del 14 dicembre 2026 (grammatica-changelog_14-12.zip) i tre ODD, la
+          sintassi della voce, il registro d'esempio e gli script odd2sch.py, sch2xsl.py,
+          esegui_registro.py e rilascia.py.</change>
+      </listChange>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Il registro sta nella testata.</p>
+    </body>
+  </text>
+</TEI>

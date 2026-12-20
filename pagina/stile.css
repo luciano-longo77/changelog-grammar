@@ -1,0 +1,97 @@
+/* Palette del sito luciano-longo77.github.io: blu notte e oro, senza grigi.
+   --oro-chiaro è una tinta dell'oro per il testo su blu notte (contrasto 9,6:1); --oro (4,4:1) serve
+   per bordi, contorni e testo grande. */
+:root {
+  --notte: #0f172a;
+  --notte-2: #13294b;
+  --oro: #947a4b;
+  --oro-chiaro: #d4b98a;
+  --carta: #f6f1e7;
+  --rosso: #f2b8a8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--notte);
+  color: var(--carta);
+  font: 1rem/1.55 Georgia, "Times New Roman", serif;
+}
+
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; border-bottom: 2px solid var(--oro); }
+h1 { font-size: 2.1rem; color: var(--oro-chiaro); margin: 0 0 .25rem; font-weight: normal; letter-spacing: .01em; }
+h2 { font-size: 1.6rem; color: var(--oro-chiaro); font-weight: normal; }
+h3 { font-size: 1.15rem; color: var(--oro-chiaro); margin: 1.5rem 0 .5rem; }
+.sottotitolo { margin: 0 0 .75rem; }
+#stato { color: var(--oro-chiaro); font-style: italic; margin: 0 0 1rem; }
+
+a { color: var(--oro-chiaro); }
+a:hover { color: var(--carta); }
+code { font-family: Consolas, "Courier New", monospace; font-size: .92em; color: var(--oro-chiaro); word-break: break-all; }
+
+.salta { position: absolute; left: -999px; }
+.salta:focus { left: 1rem; top: 1rem; background: var(--oro-chiaro); color: var(--notte); padding: .5rem 1rem; z-index: 1; }
+
+fieldset {
+  border: 1px solid var(--oro);
+  background: var(--notte-2);
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem 1.25rem;
+}
+legend { color: var(--oro-chiaro); font-size: 1.2rem; padding: 0 .4rem; }
+
+.campo { display: flex; flex-direction: column; gap: .3rem; margin: .9rem 0; }
+.riga { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.riga .campo { margin-bottom: 0; }
+.cresce { flex: 1 1 18rem; }
+label { font-weight: bold; }
+
+input[type=text], textarea, select {
+  font: .95rem/1.45 Consolas, "Courier New", monospace;
+  background: var(--notte);
+  color: var(--carta);
+  border: 1px solid var(--oro);
+  padding: .5rem .6rem;
+  width: 100%;
+}
+input[type=file] { color: var(--carta); }
+input[type=file]::file-selector-button {
+  font: bold 1rem Georgia, serif; background: var(--notte); color: var(--oro-chiaro);
+  border: 1px solid var(--oro); padding: .45rem .9rem; margin-right: .75rem; cursor: pointer;
+}
+textarea { resize: vertical; }
+
+button {
+  font: bold 1rem Georgia, serif;
+  background: var(--notte);
+  color: var(--oro-chiaro);
+  border: 1px solid var(--oro);
+  padding: .55rem 1rem;
+  cursor: pointer;
+  align-self: flex-start;
+}
+button:hover { background: var(--oro); color: var(--notte); }
+button.principale { background: var(--oro); color: var(--notte); font-size: 1.2rem; padding: .7rem 1.6rem; }
+button.principale:hover { background: var(--oro-chiaro); }
+button:disabled { cursor: wait; border-style: dashed; background: var(--notte); color: var(--oro-chiaro); }
+
+:focus-visible { outline: 3px solid var(--oro-chiaro); outline-offset: 2px; }
+
+.nota { font-size: .92rem; margin: .2rem 0 .4rem; }
+.avviso { border-left: 4px solid var(--oro); padding: .5rem 1rem; background: var(--notte-2); }
+
+pre {
+  background: var(--notte-2);
+  border: 1px solid var(--oro);
+  padding: .8rem 1rem;
+  overflow-x: auto;
+  font: .88rem/1.5 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+}
+#validazione.valido { border-left: 6px solid var(--oro-chiaro); }
+#validazione.non-valido { border-left: 6px solid var(--rosso); }
+#errore { border: 2px solid var(--rosso); color: var(--rosso); padding: .8rem 1rem; margin: 1rem 0; }
+
+footer { border-top: 2px solid var(--oro); margin-top: 3rem; padding-bottom: 2rem; font-size: .92rem; }

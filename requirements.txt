@@ -1,0 +1,5 @@
+# validazione e trasformazioni
+lxml==6.2.1
+elementpath==5.1.4
+# solo per le prove: controprova dello Schematron con Saxon
+saxonche==13.1.1

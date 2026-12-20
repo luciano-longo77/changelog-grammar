@@ -1,0 +1,8 @@
+decisione(impact-I): pesi dell'indice d'impatto derivati dal confronto a coppie
+
+Categoria: fase-stabilizzazione-modello
+Questione: Come pesare necessità interpretativa, riduzione dell'ambiguità e funzione prudenziale?
+Opzione: Pesi fissati (0,40; 0,35; 0,25).
+Opzione-scelta: Pesi derivati dal confronto a coppie.
+Criterio: I pesi devono derivare da giudizi dichiarati e verificabili.
+Sostituisce: ch-2026-07-29

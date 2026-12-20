@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Grammatica del change log TEI. Grado genetico</title>
+        <author>Luciano Longo</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>Proposta, dicembre 2026. Licenza CC BY 4.0.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Nato digitale.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Il grado genetico eredita il grado base (catena di ODD, attributo source) e separa due
+        tempi: il tempo dell'autore, registrato in creation con un listChange ordinato delle fasi
+        di scrittura, e il tempo di chi cura l'edizione, registrato nel revisionDesc. La marcatura
+        genetica punta con @change soltanto alle fasi dell'autore; ogni altra marcatura punta
+        soltanto alle voci del registro; ogni decisione dichiara in @target che cosa tocca.</p>
+      <schemaSpec ident="changelogGenetico" start="TEI" prefix="tei_" docLang="it" source="changelog-base.odd.xml">
+        <elementSpec ident="listChange" mode="change">
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="change">
+                <valItem ident="genesi" mode="add">
+                  <desc xml:lang="it">fasi di scrittura dell'autore, in creation</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+        <elementSpec ident="creation" mode="change">
+          <constraintSpec ident="tempo-autore" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:teiHeader">
+                <sch:assert test="tei:profileDesc/tei:creation">Il grado genetico richiede la sezione creation con le fasi di scrittura dell'autore.</sch:assert>
+              </sch:rule>
+              <sch:rule context="tei:creation">
+                <sch:assert test="tei:listChange[@type='genesi'][@ordered='true']">Le fasi di scrittura dell'autore stanno in un listChange type="genesi" ordered="true".</sch:assert>
+              </sch:rule>
+              <sch:rule context="tei:creation//tei:change">
+                <sch:assert test="@xml:id">Ogni fase di scrittura ha un identificatore.</sch:assert>
+                <sch:assert test="@type = 'genesi'">Una fase dell'autore porta il tipo genesi e nessun tipo editoriale: il tempo dell'autore non si confonde con quello di chi cura l'edizione.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+        </elementSpec>
+        <elementSpec ident="change" mode="change">
+          <constraintSpec ident="due-tempi" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:add[@change] | tei:del[@change] | tei:subst[@change] | tei:mod[@change] | tei:restore[@change]">
+                <sch:assert test="every $t in tokenize(@change, '\s+') satisfies //tei:creation//tei:change[concat('#', @xml:id) = $t]">La marcatura genetica (<sch:name/>) punta con @change a una fase di scrittura dell'autore, non a una voce del registro.</sch:assert>
+              </sch:rule>
+              <sch:rule context="*[@change][not(self::tei:add or self::tei:del or self::tei:subst or self::tei:mod or self::tei:restore)]">
+                <sch:assert test="every $t in tokenize(@change, '\s+') satisfies //tei:revisionDesc//tei:change[concat('#', @xml:id) = $t]">L'elemento <sch:name/> punta con @change a una voce del registro di chi cura l'edizione.</sch:assert>
+              </sch:rule>
+              <sch:rule context="tei:revisionDesc//tei:change">
+                <sch:assert test="not(@type = 'genesi')">Il tipo genesi vale solo per le fasi dell'autore in creation.</sch:assert>
+              </sch:rule>
+              <sch:rule context="tei:revisionDesc//tei:change[@type='decisione']">
+                <sch:assert test="@target">Ogni decisione dichiara in @target le parti del testo o le fasi di scrittura che tocca.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="type" mode="change">
+              <valList type="closed" mode="change">
+                <valItem ident="genesi" mode="add">
+                  <desc xml:lang="it">fase di scrittura dell'autore, solo in creation</desc>
+                </valItem>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+      </schemaSpec>
+    </body>
+  </text>
+</TEI>

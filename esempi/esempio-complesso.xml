@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Esempio di registro secondo la grammatica, grado complesso</title></titleStmt>
+      <editionStmt><edition n="2.0.0">Seconda release del registro d'esempio</edition></editionStmt>
+      <publicationStmt><p>Esempio costruito su voci del Castello dell'anima.</p></publicationStmt>
+      <sourceDesc><p>Nato digitale.</p></sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy xml:id="fase">
+          <category xml:id="fase-decisione"><catDesc>Decisione</catDesc>
+            <category xml:id="fase-criteri-ecdotici"><catDesc>Criteri ecdotici</catDesc></category>
+            <category xml:id="fase-stabilizzazione-modello"><catDesc>Stabilizzazione del modello</catDesc></category>
+          </category>
+          <category xml:id="fase-aggiunta"><catDesc>Aggiunta</catDesc>
+            <category xml:id="fase-annotazione-campione"><catDesc>Annotazione di un campione</catDesc></category>
+          </category>
+          <category xml:id="fase-correzione"><catDesc>Correzione</catDesc>
+            <category xml:id="fase-revisione-integrale"><catDesc>Revisione integrale</catDesc></category>
+          </category>
+          <category xml:id="fase-manutenzione"><catDesc>Manutenzione</catDesc>
+            <category xml:id="fase-riorganizzazione-tassonomie"><catDesc>Riorganizzazione delle tassonomie</catDesc></category>
+          </category>
+          <category xml:id="fase-controllo"><catDesc>Controllo</catDesc>
+            <category xml:id="fase-quality-assurance"><catDesc>Controllo di qualità</catDesc></category>
+          </category>
+          <category xml:id="fase-dichiarazione"><catDesc>Dichiarazione</catDesc>
+            <category xml:id="fase-documentazione-processo"><catDesc>Documentazione del processo</catDesc></category>
+          </category>
+        </taxonomy>
+        <taxonomy xml:id="workflow">
+          <category xml:id="workflow-rimozione"><catDesc>Rimozione di una citazione</catDesc></category>
+          <category xml:id="workflow-validazione"><catDesc>Validazione</catDesc></category>
+        </taxonomy>
+        <taxonomy xml:id="motivazione">
+          <category xml:id="scelta"><catDesc>Opzione scelta nella motivazione di una decisione</catDesc></category>
+        </taxonomy>
+        <taxonomy xml:id="impact"><category xml:id="impact-I"><catDesc>Indice d'impatto</catDesc></category></taxonomy>
+      </classDecl>
+    </encodingDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="autrice"><persName>Teresa di San Geronimo</persName></person>
+          <person xml:id="editor"><persName>Luciano Longo</persName></person>
+        </listPerson>
+        <listOrg>
+          <org xml:id="AI_controllata" type="automatico"><orgName>Pipeline IA controllata</orgName></org>
+        </listOrg>
+      </particDesc>
+      <creation>
+        <listChange type="genesi" ordered="true">
+          <change xml:id="genesi-T1" type="genesi" who="#autrice">Prima stesura dell'autografo.</change>
+          <change xml:id="genesi-T3" type="genesi" who="#autrice">Glosse tarde a inchiostro scuro.</change>
+        </listChange>
+      </creation>
+    </profileDesc>
+    <revisionDesc status="published">
+      <listChange type="aperta">
+        <change xml:id="ch-2026-12-02" when="2026-12-02" who="#editor" type="controllo"
+                ana="#fase-quality-assurance">Allineate le misure del pilota.</change>
+      </listChange>
+      <listChange type="release" n="2.0.0">
+        <desc>Release <date when="2026-09-09">9 settembre 2026</date></desc>
+        <change xml:id="ch-2026-08-07" when="2026-08-07" who="#editor" type="decisione"
+                ana="#fase-stabilizzazione-modello" target="#impact-I">
+          Pesi dell'indice d'impatto derivati dal confronto a coppie.
+          <list type="motivazione">
+            <item n="questione">Come pesare necessità interpretativa, riduzione dell'ambiguità e funzione prudenziale?</item>
+            <item n="opzione">Pesi fissati (0,40; 0,35; 0,25).</item>
+            <item n="opzione" ana="#scelta">Pesi derivati dal confronto a coppie (AHP).</item>
+            <item n="criterio">I pesi devono derivare da giudizi dichiarati e verificabili.</item>
+          </list>
+          <ptr type="sostituisce" target="#ch-2026-07-29"/>
+        </change>
+      </listChange>
+      <listChange type="release" n="1.0.0">
+        <desc>Release <date when="2026-07-31">31 luglio 2026</date> (tag Git v1.0.0-beta)</desc>
+        <change xml:id="ch-2026-07-29" when="2026-07-29" who="#editor" type="decisione"
+                ana="#fase-criteri-ecdotici" target="#impact-I">
+          Indice d'impatto come somma pesata dei tre parametri.
+          <list type="motivazione">
+            <item n="questione">Come combinare i tre parametri in un solo indice?</item>
+            <item n="opzione" ana="#scelta">Somma pesata con pesi fissati.</item>
+            <item n="opzione">Classificazione per bande senza indice numerico.</item>
+            <item n="criterio">Rendere confrontabili i segmenti con un solo valore.</item>
+          </list>
+        </change>
+        <change xml:id="ch-2026-05-06" when="2026-05-06" who="#editor" type="manutenzione"
+                ana="#fase-riorganizzazione-tassonomie" target="#fase">
+          Rinominati gli identificatori della tassonomia di fase dal prefisso fase_ al prefisso fase-.
+          <list type="operazione">
+            <item n="azione">sostituisci-prefisso</item>
+            <item n="attributo">xml:id</item>
+            <item n="da">fase_</item>
+            <item n="a">fase-</item>
+          </list>
+        </change>
+        <change xml:id="ch-2026-02-21-ia" when="2026-02-21" who="#AI_controllata" type="aggiunta"
+                ana="#fase-annotazione-campione #workflow-rimozione" target="#seg-b3-c34p13"
+                corresp="#ch-2026-02-21-val">Lezione controfattuale per rimozione della citazione.</change>
+        <change xml:id="ch-2026-02-21-val" when="2026-02-21" who="#editor" type="controllo"
+                ana="#fase-quality-assurance #workflow-validazione" target="#seg-b3-c34p13">Validata la lezione controfattuale.</change>
+      </listChange>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p><seg xml:id="seg-b3-c34p13" change="#ch-2026-02-21-val">non v'è riparo sempre dovemo patire.</seg>
+        <add change="#genesi-T3">cioè questa libertà perduta</add></p>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,4 @@
+manutenzione(fase): rinominati gli identificatori della tassonomia di fase dal prefisso fase_ al prefisso fase-
+
+Categoria: fase-riorganizzazione-tassonomie
+Operazione: sostituisci-prefisso xml:id fase_ fase-

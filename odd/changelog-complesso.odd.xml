@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Grammatica del change log TEI. Grado complesso</title>
+        <author>Luciano Longo</author>
+      </titleStmt>
+      <publicationStmt>
+        <p>Proposta, dicembre 2026. Licenza CC BY 4.0.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Nato digitale.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Il grado complesso eredita il grado genetico e vale per le edizioni che annotano
+        un'interpretazione. Ogni voce dichiara una categoria della tassonomia di fase, collocata
+        sotto la categoria superiore che corrisponde al suo tipo; ogni agente è dichiarato; la voce
+        di un agente automatico è legata alla voce che la valida; la decisione dichiara la propria
+        motivazione in forma di questione, opzioni (una sola scelta) e criterio; la decisione rivista
+        punta alla decisione che sostituisce; la manutenzione descrive l'operazione in forma eseguibile,
+        con il valore di partenza e quello d'arrivo; la manutenzione che applica una correzione locale
+        è eseguibile solo se il valore compare nel solo luogo indicato dalla correzione.</p>
+      <schemaSpec ident="changelogComplesso" start="TEI" prefix="tei_" docLang="it" source="changelog-genetico.odd.xml">
+        <elementSpec ident="change" mode="change">
+          <constraintSpec ident="categoria-coerente" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change">
+                <sch:let name="tipo" value="@type"/>
+                <sch:assert test="@ana">Ogni voce dichiara in @ana la propria categoria di fase.</sch:assert>
+                <sch:assert test="every $t in tokenize(@ana, '\s+') satisfies //tei:category[concat('#', @xml:id) = $t]">Ogni valore di @ana corrisponde a una categoria dichiarata.</sch:assert>
+                <sch:assert test="some $t in tokenize(@ana, '\s+') satisfies //tei:taxonomy[@xml:id='fase']//tei:category[concat('#', @xml:id) = $t]/ancestor-or-self::tei:category/@xml:id = concat('fase-', $tipo)">La categoria di fase sta sotto la categoria superiore fase-<sch:value-of select="$tipo"/>, che corrisponde al tipo della voce.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="agenti" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change">
+                <sch:assert test="every $t in tokenize(@who, '\s+') satisfies (//tei:person | //tei:org)[concat('#', @xml:id) = $t]">Ogni agente in @who è dichiarato in listPerson o listOrg.</sch:assert>
+              </sch:rule>
+              <sch:rule context="tei:revisionDesc//tei:change[some $t in tokenize(@who, '\s+') satisfies //tei:org[@type='automatico'][concat('#', @xml:id) = $t]]">
+                <sch:let name="corr" value="tokenize(@corresp, '\s+')"/>
+                <sch:assert test="some $v in //tei:revisionDesc//tei:change[@type='controllo'][concat('#', @xml:id) = $corr] satisfies (every $w in tokenize($v/@who, '\s+') satisfies //tei:person[concat('#', @xml:id) = $w])">La voce prodotta da un agente automatico punta con @corresp alla voce di controllo con cui una persona la valida.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="motivazione" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change[@type='decisione']">
+                <sch:report test="not(tei:list[@type='motivazione'][tei:item[@n='questione']][count(tei:item[@n='opzione']) ge 2][tei:item[@n='criterio']])" role="warning">La decisione dovrebbe dichiarare la motivazione: una questione, almeno due opzioni, il criterio che ha prevalso.</sch:report>
+                <sch:report test="tei:list[@type='motivazione'][count(tei:item[@n='opzione'][tokenize(@ana, '\s+') = '#scelta']) ne 1]" role="warning">La motivazione deve indicare esattamente un'opzione scelta (item n="opzione" ana="#scelta").</sch:report>
+              </sch:rule>
+              <sch:rule context="tei:revisionDesc//tei:ptr[@type='sostituisce']">
+                <sch:let name="tg" value="@target"/>
+                <sch:let name="prec" value="//tei:revisionDesc//tei:change[concat('#', @xml:id) = $tg]"/>
+                <sch:assert test="$prec and xs:date($prec/@when) le xs:date(ancestor::tei:change/@when)">La decisione rivista punta a una voce precedente che resta nel registro.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="operazione" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change[@type='manutenzione']">
+                <sch:report test="not(tei:list[@type='operazione'])" role="warning">La manutenzione dovrebbe descrivere l'operazione in forma eseguibile (list type="operazione").</sch:report>
+              </sch:rule>
+              <sch:rule context="tei:list[@type='operazione']">
+                <sch:assert test="tei:item[@n='azione'] = ('sostituisci-prefisso', 'sostituisci-valore', 'rimuovi-valore')">L'azione è una di quelle che il motore del registro sa eseguire.</sch:assert>
+                <sch:assert test="tei:item[@n='attributo'] and tei:item[@n='da']">L'operazione dichiara l'attributo su cui agisce e il valore di partenza.</sch:assert>
+                <sch:assert test="tei:item[@n='a'] or tei:item[@n='azione'] = 'rimuovi-valore'">L'operazione deve dichiarare il valore d'arrivo (item n="a"), salvo la rimozione di un valore.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <constraintSpec ident="correzione-locale" scheme="schematron">
+            <constraint>
+              <!-- una manutenzione collegata con @corresp a una correzione ne applica la correzione locale:
+                   è eseguibile solo se il valore da sostituire compare nel solo luogo indicato dalla correzione -->
+              <sch:rule context="tei:revisionDesc//tei:change[@type='manutenzione'][some $c in tokenize(@corresp, '\s+') satisfies //tei:revisionDesc//tei:change[@type='correzione'][concat('#', @xml:id) = $c]]/tei:list[@type='operazione'][tei:item[@n='azione'] = ('sostituisci-valore', 'rimuovi-valore')]">
+                <sch:let name="att" value="string(tei:item[@n='attributo'])"/>
+                <sch:let name="da" value="string(tei:item[@n='da'])"/>
+                <sch:let name="corr" value="tokenize(../@corresp, '\s+')"/>
+                <sch:let name="luogo" value="for $c in //tei:revisionDesc//tei:change[@type='correzione'][concat('#', @xml:id) = $corr] return tokenize($c/@target, '\s+')"/>
+                <sch:let name="occorrenze" value="//*[not(ancestor-or-self::tei:revisionDesc)][@*[name() = $att][tokenize(., '\s+') = $da]]"/>
+                <sch:assert test="every $o in $occorrenze satisfies (some $a in $o/ancestor-or-self::*[@xml:id] satisfies concat('#', $a/@xml:id) = $luogo)">Perché la correzione locale sia eseguibile, il valore <sch:value-of select="$da"/> di @<sch:value-of select="$att"/> deve comparire nel solo luogo indicato dalla correzione (@target).</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+        </elementSpec>
+      </schemaSpec>
+    </body>
+  </text>
+</TEI>
