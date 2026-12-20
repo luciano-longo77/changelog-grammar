@@ -29,6 +29,7 @@ change log non TEI, e l'interfaccia nel browser (`pagina/`).
 
 Le regole, una per una, con il paragrafo dell'articolo che le fonda: [docs/regole.md](docs/regole.md).
 La sintassi del messaggio da cui si genera una voce: [docs/sintassi-della-voce.md](docs/sintassi-della-voce.md).
+La scheda descrittiva del repository (implementazione, controllo di qualità, disponibilità, riuso): [docs/scheda.md](docs/scheda.md).
 
 ## Contenuto
 

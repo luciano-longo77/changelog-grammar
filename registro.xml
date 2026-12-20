@@ -38,6 +38,9 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-20-5" when="2026-12-20" who="#claude" type="aggiunta">docs/scheda.md:
+          scheda descrittiva del repository secondo lo schema dei metapaper del Journal of Open Research
+          Software, con rinvio dal README.</change>
         <change xml:id="ch-2026-12-20-4" when="2026-12-20" who="#claude" type="correzione">docs/pubblicazione.md
           allineato alla release 1.0.0: data di uscita senza riferimento al 19 dicembre; CITATION.cff con
           la sola licenza MIT e la CC BY 4.0 aggiunta sul deposito Zenodo.</change>

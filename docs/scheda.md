@@ -1,0 +1,36 @@
+# Scheda del repository changelog-grammar
+
+Scheda descrittiva secondo lo schema dei metapaper del *Journal of Open Research Software*.
+
+## Panoramica
+
+Il repository changelog-grammar (Luciano Longo, ORCID 0009-0005-7557-7546) è il deposito della grammatica del change log proposta nel cap. 5 dell'articolo «Il miraggio della trasparenza» (in preparazione). Contiene tre personalizzazioni TEI scritte in ODD (One Document Does it all, il formato con cui la TEI descrive le proprie estensioni e restrizioni), le regole Schematron compilate da esse e gli script che validano, generano ed eseguono le voci del registro e ne chiudono le release. La grammatica restringe elementi che la TEI già possiede (`<revisionDesc>`, `<listChange>`, `<change>`, `<list>`, `<ptr>`) senza introdurne di nuovi, così che un registro conforme resta un documento TEI P5, secondo la versione 4.12.0 delle Guidelines TEI. Le regole fissano quali informazioni ogni voce deve contenere, in quale forma e con quali legami al testo; uno strumento può così accertare che la voce sia completa, e il lettore può risalire dalla voce alla scelta che registra.
+
+## Implementazione e architettura
+
+La grammatica si articola in tre gradi cumulativi, ciascuno costruito sul precedente. Il grado base, pensato per i progetti di trascrizione, obbliga ogni voce ad avere identificatore, data, agente e uno dei sei tipi della lista chiusa (decisione, aggiunta, correzione, manutenzione, controllo, dichiarazione); le voci stanno in release numerate o in un'unica lista aperta, e il numero di ogni release si ricava dai tipi delle voci che contiene. Il grado genetico, destinato alle edizioni del lavoro d'autore, separa il tempo dell'autore, documentato in `<creation>`, dal tempo di chi cura l'edizione, documentato in `<revisionDesc>`, e chiede che ogni decisione dichiari in @target le parti del testo che tocca. Il grado complesso, per le edizioni che annotano un'interpretazione, aggiunge la categoria di fase coerente con il tipo, la dichiarazione degli agenti, il legame fra la voce di un agente automatico e la voce di controllo di una persona, la motivazione strutturata in questione, opzioni e criterio, e le operazioni di manutenzione eseguibili.
+
+I tre ODD formano una catena, in cui il genetico dichiara come sorgente il base e il complesso il genetico. Lo script `odd2sch.py` segue la catena fino al grado base e ne compila le regole in un file Schematron per grado; lo schema del grado base contiene 12 asserzioni, quello del genetico 20, quello del complesso 30 asserzioni e 3 segnalazioni. Gli schemi sono generati e non si modificano a mano. La validazione si esegue in Python con elementpath, un motore XPath 2.0 scritto interamente in Python, che per questo funziona anche nel browser; lo stesso Schematron, trasformato in XSLT 3.0, viene eseguito con Saxon come controprova.
+
+Gli altri script coprono il ciclo di vita del registro. `genera_voce.py` trasforma in una voce `<change>` un messaggio scritto secondo la sintassi della voce, anche quando il messaggio proviene dal registro di Git, da cui ricava data e agente; `esegui_registro.py` esegue le voci di manutenzione nell'ordine in cui sono state registrate; `rilascia.py` chiude la lista aperta in una release numerata; `converti_tei.py` converte il registro di un documento TEI esistente nella forma della grammatica, secondo una tabella di corrispondenze fornita da chi cura l'edizione, e `converti_castello.py` ne è la configurazione per la testata del *Castello dell'anima*; `prova_negativa.py` riproduce gli otto errori discussi nel §5.4 dell'articolo. Come estensioni rispetto all'articolo, `converti_libero.py` porta in un documento TEI minimo un change log tenuto fuori dalla TEI (l'uscita di git log, un file in formato Keep a Changelog, messaggi in formato Conventional Commits, un testo libero), e una pagina web esegue conversione e validazione nel browser con Pyodide, la distribuzione di Python per il browser, senza inviare il testo a un server.
+
+## Controllo di qualità
+
+Il repository comprende 47 prove automatiche, divise in cinque file. Ogni regola del grado complesso ha almeno un caso negativo, e i 31 casi di `tests/casi_negativi.py` producono l'errore o l'avvertimento atteso, salvo l'unico caso costruito per risultare valido. Altre prove verificano che gli schemi si rigenerino identici dagli ODD, che ogni regola sia documentata, che il numero di versione coincida fra registro, metadati di citazione e README, e che gli script restituiscano i numeri dichiarati nell'articolo, cioè gli otto errori su otto del §5.4, le 22 occorrenze irrisolte ridotte a 3 interventi e poi a 0 nella manutenzione del 6 maggio, le release 1.0.0 di 76 voci e 2.0.0 di 27, il passaggio dal messaggio della fig. 24 alla voce della fig. 22. La controprova confronta gli esiti di elementpath e di Saxon su 38 combinazioni di grado e documento. Su GitHub le prove si eseguono a ogni modifica del repository, e in quell'ambiente la controprova con Saxon è obbligatoria.
+
+## Disponibilità
+
+- Sistema operativo: nessun requisito dichiarato; le prove su GitHub si eseguono su Ubuntu.
+- Linguaggi: Python; XML TEI P5 e ODD; Schematron con XPath 2.0; XSLT 3.0 per la controprova; HTML, CSS e JavaScript per la pagina web.
+- Requisiti: Python 3.13; lxml 6.2.1 ed elementpath 5.1.4; saxonche 13.1.1 per la sola controprova; nel browser, Pyodide 0.29.5.
+- Archivio: Zenodo, versione 1.0.0 del 20 dicembre 2026, DOI 10.5281/zenodo.25444126; DOI di tutte le versioni 10.5281/zenodo.25444125.
+- Licenze: MIT per script, prove e pagina web; CC BY 4.0 per ODD, schemi Schematron, documentazione ed esempi.
+- Repository: https://github.com/luciano-longo77/changelog-grammar.
+- Pagina web: https://luciano-longo77.github.io/changelog-grammar/.
+- Lingua: italiano, con un riassunto in inglese nel README.
+
+## Potenziale di riuso
+
+Un progetto di edizione può adottare il grado adatto alla densità interpretativa del suo lavoro e validare il registro con `valida.py` o con la pagina web. Un registro già esistente si porta nella forma della grammatica con `converti_tei.py`, mentre i change log tenuti fuori dalla TEI si convertono con `converti_libero.py`. Gli esempi del repository (un registro valido ai gradi genetico e complesso, change log d'ingresso in più formati, messaggi nella sintassi della voce, la testata del *Castello dell'anima* con la sua tabella di corrispondenze) servono da modello.
+
+Il riuso ha limiti dichiarati. Gli strumenti controllano la forma del registro. Stabilire il tipo di un evento, decidere se una decisione è interpretativa e quindi da motivare, scegliere quali eventi registrare restano giudizi di chi cura l'edizione, e nessuna regola valuta la bontà di una motivazione. La conversione non attribuisce tipi senza una regola esplicita, e il repository non distribuisce una tabella predefinita, perché ogni corrispondenza fra le categorie di un progetto e i sei tipi è una sua decisione. Il controllo dei rinvii riguarda i soli identificatori interni al documento. Restano da realizzare l'evidenza strutturata nella motivazione, il collegamento fra il registro delle esecuzioni di una sperimentazione e le decisioni di metodo, e uno schema RELAX NG generato dagli ODD con la validazione rispetto a tei_all.
