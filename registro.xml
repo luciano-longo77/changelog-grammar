@@ -38,6 +38,7 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-20-6" when="2026-12-20" who="#claude" type="aggiunta">Pagina di documentazione nel sito (pagina/docs.html e pagina/docs-loader.js): mostra README.md, docs/regole.md, docs/sintassi-della-voce.md, docs/scheda.md e docs/pubblicazione.md, convertiti in HTML da pagina/costruisci.py con la sola libreria standard; barra di navigazione comune con la pagina di conversione e validazione; stile del sito accademico in pagina/stile.css. Codice scritto con Qwen e corretto da Claude.</change>
         <change xml:id="ch-2026-12-20-5" when="2026-12-20" who="#claude" type="aggiunta">docs/scheda.md:
           scheda descrittiva del repository secondo lo schema dei metapaper del Journal of Open Research
           Software, con rinvio dal README.</change>

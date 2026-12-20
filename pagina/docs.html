@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentazione · Grammatica del change log</title>
+<link rel="stylesheet" href="stile.css">
+<script src="docs-loader.js" defer></script>
+</head>
+<body class="docs-page">
+<a class="salta" href="#contenuto-docs">Vai alla documentazione</a>
+<header>
+    <nav aria-label="Navigazione principale" class="nav-comune">
+        <div class="nav-logo">
+            <span class="titolo-sito">Grammatica del change log</span>
+        </div>
+        <ul class="nav-link-list">
+            <li><a href="index.html" class="lux-link">Strumento</a></li>
+            <li><a href="docs.html" class="lux-link active" aria-current="page">Documentazione</a></li>
+        </ul>
+    </nav>
+    <h1 id="titolo-pagina">Documentazione della grammatica</h1>
+    <p class="sottotitolo">Regole, sintassi e guida all'uso del repository changelog-grammar.</p>
+</header>
+<main class="layout-docs">
+    <aside class="sidebar-docs" aria-labelledby="indice-docs">
+        <h2 id="indice-docs" class="sr-only">Indice della documentazione</h2>
+        <nav aria-label="Sezioni della documentazione">
+            <ul id="menu-docs" class="menu-docs">
+                <!-- Le voci del menu vengono generate dinamicamente da docs-loader.js -->
+                <li>Loading...</li>
+            </ul>
+        </nav>
+    </aside>
+    <section id="contenuto-docs" class="main-docs-content" tabindex="-1">
+        <article id="doc-viewer">
+            <p>Caricamento della documentazione in corso…</p>
+        </article>
+    </section>
+</main>
+<footer>
+    <p>Tutto avviene nel browser: il testo non viene inviato a nessun server. La pagina carica soltanto
+    Pyodide (Python nel browser) da cdn.jsdelivr.net. Conversione dell'ingresso libero e interfaccia sono
+    estensioni del repository <a href="https://github.com/luciano-longo77/changelog-grammar">changelog-grammar</a>,
+    che implementa la grammatica descritta nell'articolo «Il miraggio della trasparenza».
+    Codice MIT, schemi ed esempi CC BY 4.0.</p>
+</footer>
+</body>
+</html>

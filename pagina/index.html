@@ -11,109 +11,112 @@
 <body>
 <a class="salta" href="#ingresso">Vai al modulo</a>
 <header>
-  <h1>Grammatica del change log</h1>
-  <p class="sottotitolo">Converte un change log in un registro TEI e lo valida ai tre gradi della grammatica.</p>
-  <p id="stato" role="status" aria-live="polite">Caricamento di Pyodide in corso…</p>
+    <nav aria-label="Navigazione principale" class="nav-comune">
+        <div class="nav-logo">
+            <span class="titolo-sito">Grammatica del change log</span>
+        </div>
+        <ul class="nav-link-list">
+            <li><a href="index.html" class="lux-link active" aria-current="page">Strumento</a></li>
+            <li><a href="docs.html" class="lux-link">Documentazione</a></li>
+        </ul>
+    </nav>
+<h1>Grammatica del change log</h1>
+<p class="sottotitolo">Converte un change log in un registro TEI e lo valida ai tre gradi della grammatica.</p>
+<p id="stato" role="status" aria-live="polite">Caricamento di Pyodide in corso…</p>
 </header>
-
 <main>
 <form id="modulo" novalidate>
-  <fieldset id="ingresso">
-    <legend>Ingresso</legend>
-    <div class="campo">
-      <label for="file">File d'ingresso (txt, md, xml o uscita di git log)</label>
-      <input id="file" type="file" accept=".txt,.md,.markdown,.xml,.log,text/plain,text/markdown,application/xml">
-    </div>
-    <div class="riga">
-      <div class="campo cresce">
-        <label for="esempio">Oppure un esempio</label>
-        <select id="esempio">
-          <option value="esempi/ingressi/CHANGELOG.md">Keep a Changelog (CHANGELOG.md)</option>
-          <option value="esempi/ingressi/note-di-lavoro.txt">Testo libero (note-di-lavoro.txt)</option>
-          <option value="esempi/ingressi/diario.md">Markdown libero (diario.md)</option>
-          <option value="esempi/esempio-complesso.xml">Registro TEI (esempio-complesso.xml)</option>
-        </select>
-      </div>
-      <button type="button" id="carica-esempio">Carica l'esempio</button>
-    </div>
-    <div class="campo">
-      <label for="testo">Testo d'ingresso</label>
-      <textarea id="testo" rows="12" spellcheck="false" aria-describedby="nota-git"></textarea>
-      <p id="nota-git" class="nota">Per un repository Git, salva il registro con
-        <code>git log --reverse --date=short --format=%x1e%ad%x1f%an%x1f%ae%x1f%B &gt; log.txt</code>
-        e carica il file.</p>
-    </div>
-    <div class="campo">
-      <label for="formato">Formato</label>
-      <select id="formato">
-        <option value="auto">riconosciuto dal contenuto</option>
-        <option value="git">uscita di git log</option>
-        <option value="kac">Keep a Changelog</option>
-        <option value="testo">testo libero (txt o md)</option>
-        <option value="tei">TEI</option>
-      </select>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Opzioni</legend>
-    <div class="campo">
-      <label for="agenti">Agenti, uno per riga (per i formati che non indicano l'autore)</label>
-      <textarea id="agenti" rows="2" spellcheck="false"></textarea>
-    </div>
-    <div class="campo">
-      <label for="titolo">Titolo del documento (facoltativo)</label>
-      <input id="titolo" type="text">
-    </div>
-    <div class="campo">
-      <label for="mappa">Tabella dei tipi in JSON (facoltativa)</label>
-      <textarea id="mappa" rows="5" spellcheck="false" aria-describedby="nota-mappa"></textarea>
-      <p id="nota-mappa" class="nota">Senza tabella, il tipo viene solo dai messaggi scritti nella
-        <a href="https://github.com/luciano-longo77/changelog-grammar/blob/main/docs/sintassi-della-voce.md">sintassi della voce</a>.
-        Ogni tabella è una decisione di chi cura l'edizione: quella d'esempio non è un valore predefinito.</p>
-      <button type="button" id="carica-mappa">Inserisci la tabella d'esempio</button>
-    </div>
-    <div class="campo">
-      <label for="grado">Grado di validazione</label>
-      <select id="grado">
-        <option value="base">base</option>
-        <option value="genetico">genetico</option>
-        <option value="complesso">complesso</option>
-      </select>
-    </div>
-  </fieldset>
-
-  <p class="avviso">I numeri di versione di un change log esterno vengono confrontati con la numerazione
-    della grammatica (§5.5: una decisione apre una versione maggiore, un'aggiunta una minore, ogni altro tipo
-    una correzione), che è diversa da quella del software: lo scarto segnalato dalla regola
-    <code>release-numero</code> è atteso.</p>
-
-  <button type="submit" id="esegui" class="principale" disabled>Converti e valida</button>
+<fieldset id="ingresso">
+<legend>Ingresso</legend>
+<div class="campo">
+<label for="file">File d'ingresso (txt, md, xml o uscita di git log)</label>
+<input id="file" type="file" accept=".txt,.md,.markdown,.xml,.log,text/plain,text/markdown,application/xml">
+</div>
+<div class="riga">
+<div class="campo cresce">
+<label for="esempio">Oppure un esempio</label>
+<select id="esempio">
+<option value="esempi/ingressi/CHANGELOG.md">Keep a Changelog (CHANGELOG.md)</option>
+<option value="esempi/ingressi/note-di-lavoro.txt">Testo libero (note-di-lavoro.txt)</option>
+<option value="esempi/ingressi/diario.md">Markdown libero (diario.md)</option>
+<option value="esempi/esempio-complesso.xml">Registro TEI (esempio-complesso.xml)</option>
+</select>
+</div>
+<button type="button" id="carica-esempio">Carica l'esempio</button>
+</div>
+<div class="campo">
+<label for="testo">Testo d'ingresso</label>
+<textarea id="testo" rows="12" spellcheck="false" aria-describedby="nota-git"></textarea>
+<p id="nota-git" class="nota">Per un repository Git, salva il registro con
+<code>git log --reverse --date=short --format=%x1e%ad%x1f%an%x1f%ae%x1f%B &gt; log.txt</code>
+e carica il file.</p>
+</div>
+<div class="campo">
+<label for="formato">Formato</label>
+<select id="formato">
+<option value="auto">riconosciuto dal contenuto</option>
+<option value="git">uscita di git log</option>
+<option value="kac">Keep a Changelog</option>
+<option value="testo">testo libero (txt o md)</option>
+<option value="tei">TEI</option>
+</select>
+</div>
+</fieldset>
+<fieldset>
+<legend>Opzioni</legend>
+<div class="campo">
+<label for="agenti">Agenti, uno per riga (per i formati che non indicano l'autore)</label>
+<textarea id="agenti" rows="2" spellcheck="false"></textarea>
+</div>
+<div class="campo">
+<label for="titolo">Titolo del documento (facoltativo)</label>
+<input id="titolo" type="text">
+</div>
+<div class="campo">
+<label for="mappa">Tabella dei tipi in JSON (facoltativa)</label>
+<textarea id="mappa" rows="5" spellcheck="false" aria-describedby="nota-mappa"></textarea>
+<p id="nota-mappa" class="nota">Senza tabella, il tipo viene solo dai messaggi scritti nella
+<a href="https://github.com/luciano-longo77/changelog-grammar/blob/main/docs/sintassi-della-voce.md">sintassi della voce</a>.
+Ogni tabella è una decisione di chi cura l'edizione: quella d'esempio non è un valore predefinito.</p>
+<button type="button" id="carica-mappa">Inserisci la tabella d'esempio</button>
+</div>
+<div class="campo">
+<label for="grado">Grado di validazione</label>
+<select id="grado">
+<option value="base">base</option>
+<option value="genetico">genetico</option>
+<option value="complesso">complesso</option>
+</select>
+</div>
+</fieldset>
+<p class="avviso">I numeri di versione di un change log esterno vengono confrontati con la numerazione
+della grammatica (§5.5: una decisione apre una versione maggiore, un'aggiunta una minore, ogni altro tipo
+una correzione), che è diversa da quella del software: lo scarto segnalato dalla regola
+<code>release-numero</code> è atteso.</p>
+<button type="submit" id="esegui" class="principale" disabled>Converti e valida</button>
 </form>
-
 <section id="esito" aria-labelledby="titolo-esito" hidden>
-  <h2 id="titolo-esito" tabindex="-1">Esito</h2>
-  <div id="errore" role="alert" hidden></div>
-  <div id="risultati">
-    <h3>Validazione</h3>
-    <pre id="validazione"></pre>
-    <h3>Conversione</h3>
-    <pre id="conversione"></pre>
-    <div class="campo">
-      <label for="tei">Documento TEI</label>
-      <textarea id="tei" rows="16" readonly spellcheck="false"></textarea>
-    </div>
-    <button type="button" id="scarica">Scarica il TEI</button>
-  </div>
+<h2 id="titolo-esito" tabindex="-1">Esito</h2>
+<div id="errore" role="alert" hidden></div>
+<div id="risultati">
+<h3>Validazione</h3>
+<pre id="validazione"></pre>
+<h3>Conversione</h3>
+<pre id="conversione"></pre>
+<div class="campo">
+<label for="tei">Documento TEI</label>
+<textarea id="tei" rows="16" readonly spellcheck="false"></textarea>
+</div>
+<button type="button" id="scarica">Scarica il TEI</button>
+</div>
 </section>
 </main>
-
 <footer>
-  <p>Tutto avviene nel browser: il testo non viene inviato a nessun server. La pagina carica soltanto
-    Pyodide (Python nel browser) da cdn.jsdelivr.net. Conversione dell'ingresso libero e interfaccia sono
-    estensioni del repository <a href="https://github.com/luciano-longo77/changelog-grammar">changelog-grammar</a>,
-    che implementa la grammatica descritta nell'articolo «Il miraggio della trasparenza».
-    Codice MIT, schemi ed esempi CC BY 4.0.</p>
+<p>Tutto avviene nel browser: il testo non viene inviato a nessun server. La pagina carica soltanto
+Pyodide (Python nel browser) da cdn.jsdelivr.net. Conversione dell'ingresso libero e interfaccia sono
+estensioni del repository <a href="https://github.com/luciano-longo77/changelog-grammar">changelog-grammar</a>,
+che implementa la grammatica descritta nell'articolo «Il miraggio della trasparenza».
+Codice MIT, schemi ed esempi CC BY 4.0.</p>
 </footer>
 </body>
 </html>
