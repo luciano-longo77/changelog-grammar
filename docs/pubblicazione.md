@@ -18,8 +18,8 @@ con `scripts/rilascia.py`, e compare identico in quattro punti: `editionStmt` di
    ```
    Devono passare tutte.
 2. Lancia `/verifica` in Claude Code e valuta i rilievi sul file prima del commit.
-3. Se la release esce in un giorno diverso dal 19 dicembre 2026, aggiorna `date-released` in
-   `CITATION.cff`. La data in `registro.xml` resta quella in cui la release è stata chiusa.
+3. Porta `date-released` in `CITATION.cff` alla data in cui la release esce. La data in
+   `registro.xml` resta quella in cui la release è stata chiusa.
 
 ## 2. Creazione del repository su GitHub
 
@@ -87,9 +87,9 @@ deposito Zenodo assegna due DOI:
 
 Apri il deposito da **Account → GitHub** e controlla:
 - **Autore e ORCID.**
-- **Licenze.** `CITATION.cff` ne dichiara due, MIT per il codice e CC BY 4.0 per specifica,
-  documentazione ed esempi. Se il deposito ne mostra una sola, aggiungi l'altra con **Edit** e poi
-  **Publish**.
+- **Licenze.** `CITATION.cff` dichiara solo la MIT, perché Zenodo legge in quel file una sola
+  licenza. Aggiungi sul deposito la CC BY 4.0, che vale per specifica, documentazione ed esempi,
+  con **Edit** e poi **Publish**.
 - **Lavoro collegato.** Quando l'articolo uscirà, aggiungilo fra i *Related works* con la
   relazione *is supplement to* e il suo DOI.
 
