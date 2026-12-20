@@ -102,8 +102,9 @@ Estensioni implementate: l'interfaccia nel browser e la conversione di change lo
 
 ## Citazione
 
-Vedi [CITATION.cff](CITATION.cff). Il DOI del deposito su Zenodo sarà indicato qui dopo la
-pubblicazione; i passi sono in [docs/pubblicazione.md](docs/pubblicazione.md).
+Vedi [CITATION.cff](CITATION.cff).
+
+DOI: [10.5281/zenodo.25444125](https://doi.org/10.5281/zenodo.25444125)
 
 ## Summary (English)
 

@@ -37,6 +37,10 @@
       </particDesc>
     </profileDesc>
     <revisionDesc>
+      <listChange type="aperta">
+        <change xml:id="ch-2026-12-20-3" when="2026-12-20" who="#llongo" type="dichiarazione">DOI di
+          Zenodo nel README e in CITATION.cff.</change>
+      </listChange>
       <listChange type="release" n="1.0.0" corresp="https://github.com/luciano-longo77/changelog-grammar/releases/tag/v1.0.0">
         <desc>Release <date when="2026-12-20">2026-12-20</date></desc>
         <change xml:id="ch-2026-12-20-2" when="2026-12-20" who="#llongo" type="controllo">Controllo
