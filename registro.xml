@@ -38,7 +38,7 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="release" n="1.0.0" corresp="https://github.com/luciano-longo77/changelog-grammar/releases/tag/v1.0.0">
-        <desc>Release <date when="2026-12-19">2026-12-19</date></desc>
+        <desc>Release <date when="2026-12-20">2026-12-20</date></desc>
         <change xml:id="ch-2026-12-20-2" when="2026-12-20" who="#llongo" type="controllo">Controllo
           delle correzioni di ch-2026-12-20: confronto file per file con la copia del 20 dicembre
           (13 file cambiati, nessun altro toccato) e 47 prove su 47 riuscite, controprova con Saxon

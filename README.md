@@ -13,7 +13,7 @@ legami al testo, così che uno strumento possa accertare che la voce sia complet
 possa risalire dalla voce alla scelta che registra. Le Guidelines di riferimento sono TEI P5,
 versione 4.12.0, quella citata dall'articolo.
 
-**Versione**: 1.0.0, del 19 dicembre 2026. È la prima release del registro del repository
+**Versione**: 1.0.0, del 20 dicembre 2026. È la prima release del registro del repository
 ([registro.xml](registro.xml)), numerata secondo la grammatica stessa: la stessa versione compare in
 `CITATION.cff`, in `editionStmt` e nell'etichetta Git `v1.0.0`. Comprende la specifica (ODD e
 Schematron), la validazione, gli script di generazione, esecuzione, rilascio e conversione, anche di
