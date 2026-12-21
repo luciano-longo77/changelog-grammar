@@ -4,20 +4,23 @@ Senza <out.xml> si limita a dire che cosa farebbe.
 
 Ordine: dalla voce più antica alla più recente; a parità di data, secondo la posizione nel registro
 letto dal basso verso l'alto (il registro elenca le voci dalla più recente alla più antica).
-Azioni: sostituisci-prefisso (rinomina gli identificatori xml:id e aggiorna i puntatori),
-sostituisci-valore, rimuovi-valore (su un attributo, in tutto il file).
+Azioni: sostituisci-prefisso (rinomina gli identificatori xml:id e aggiorna i puntatori negli attributi
+di PUNT), sostituisci-valore, rimuovi-valore (su un attributo, in tutto il file).
 Una manutenzione collegata con @corresp a una correzione ne applica la correzione locale: si esegue
 solo se il valore compare nel solo luogo indicato dal @target della correzione, altrimenti resta
 registrata e la sua applicazione è affidata a chi cura l'edizione.
 Le voci del registro non vengono riscritte: gli identificatori rinominati finiscono nella tabella di
 deprecazione <out.xml>.deprecazioni.json, che riprende quella del documento d'ingresso e la estende.
-L'esecuzione è idempotente: rieseguita su un file già corretto non cambia nulla.
+L'esecuzione è idempotente: rieseguita su un file già corretto non cambia nulla. Per questo
+sostituisci-prefisso non si esegue quando il prefisso d'arrivo comincia con quello di partenza (fase →
+fase-): una seconda esecuzione rinominerebbe di nuovo gli stessi identificatori (fase--1).
+Le operazioni non eseguite restano nel rapporto con una nota.
 """
 import json, os, sys
 from lxml import etree
 
 T = '{http://www.tei-c.org/ns/1.0}'; X = '{http://www.w3.org/XML/1998/namespace}'
-PUNT = ('ana', 'target', 'corresp', 'change', 'ref', 'who', 'hand', 'resp', 'source')
+PUNT = ('ana', 'target', 'corresp', 'change', 'ref', 'who', 'hand', 'resp', 'source', 'wit')
 
 
 def nel_registro(e):
@@ -49,7 +52,9 @@ def esegui(d):
         az, att, da, a = it.get('azione'), it.get('attributo'), it.get('da'), it.get('a', '')
         chiave = X + 'id' if att == 'xml:id' else att
         n, nota = 0, ''
-        if az == 'sostituisci-prefisso' and att == 'xml:id':
+        if az == 'sostituisci-prefisso' and att == 'xml:id' and a != da and a.startswith(da or ''):
+            nota = 'non eseguita: il prefisso d\'arrivo comincia con quello di partenza; una seconda esecuzione rinominerebbe di nuovo gli identificatori'
+        elif az == 'sostituisci-prefisso' and att == 'xml:id':
             mappa = {}
             for e in _fuori_registro(d):
                 v = e.get(X + 'id')

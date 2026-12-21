@@ -45,7 +45,7 @@ La scheda descrittiva del repository (implementazione, controllo di qualità, di
   - `converti_tei.py` converte il registro di un documento TEI nella forma della grammatica, con una tabella di mappatura;
   - `converti_castello.py` è la configurazione d'esempio di `converti_tei.py` per la testata del *Castello* (§5.4);
   - `prova_negativa.py` riproduce gli otto errori del §5.4;
-  - `converti_libero.py` converte un change log qualsiasi (uscita di `git log`, Keep a Changelog, Conventional Commits, txt o md) in un documento TEI minimo completo (**estensione**).
+  - `converti_libero.py` converte i change log nei formati che riconosce (uscita di `git log`, Keep a Changelog, Conventional Commits, txt o md) in un documento TEI minimo completo; il tipo di ogni voce dipende dalla tabella dei tipi fornita da chi cura l'edizione, o dalla sintassi della voce quando il messaggio la segue (**estensione**).
 - `pagina/`: l'interfaccia nel browser (**estensione**). Converte e valida con gli stessi script, eseguiti da Pyodide (Python nel browser); il testo non lascia il browser e la pagina carica da fuori solo Pyodide. `pagina/costruisci.py` prepara il sito; `.github/workflows/pages.yml` lo pubblica su GitHub Pages, ma parte solo a mano.
 - `esempi/ingressi/` e `esempi/mappe/`: change log d'esempio per `converti_libero.py` e una tabella dei tipi d'esempio. La tabella non è un valore predefinito: ogni mappatura è una decisione di chi cura l'edizione.
 - `esempi/messaggi/`: messaggi d'esempio per `genera_voce.py`, fra cui quello della fig. 24.

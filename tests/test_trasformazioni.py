@@ -197,6 +197,53 @@ class Script(unittest.TestCase):
         self.assertEqual(dep, {'fase_a': 'fase-a'})
         self.assertEqual(rapporto, [('ch-1', 'sostituisci-prefisso', 2, '')])
 
+    def test_sostituisci_prefisso_rifiutato_con_prefissi_sovrapposti(self):
+        # fase → fase-: rieseguita, l'operazione darebbe fase--1; il motore non la esegue
+        xml = (
+            '<TEI xmlns="http://www.tei-c.org/ns/1.0">'
+            '<teiHeader><revisionDesc><listChange type="aperta">'
+            '<change xml:id="ch-1" when="2026-05-06" type="manutenzione">'
+            '<list type="operazione">'
+            '<item n="azione">sostituisci-prefisso</item>'
+            '<item n="attributo">xml:id</item>'
+            '<item n="da">fase</item>'
+            '<item n="a">fase-</item>'
+            '</list></change></listChange></revisionDesc></teiHeader>'
+            '<text><body>'
+            '<div xml:id="fase1" ana="#fase1"/>'
+            '</body></text></TEI>'
+        )
+        d = etree.ElementTree(etree.fromstring(xml.encode('utf-8')))
+        for _ in range(2):
+            rapporto, dep = esegui_registro.esegui(d)
+            div = d.find('.//' + T + 'div')
+            self.assertEqual((div.get(X + 'id'), div.get('ana')), ('fase1', '#fase1'))
+            self.assertEqual(dep, {})
+            self.assertEqual(rapporto[0][:3], ('ch-1', 'sostituisci-prefisso', 0))
+            self.assertIn('non eseguita', rapporto[0][3])
+
+    def test_sostituisci_prefisso_aggiorna_wit(self):
+        xml = (
+            '<TEI xmlns="http://www.tei-c.org/ns/1.0">'
+            '<teiHeader><revisionDesc><listChange type="aperta">'
+            '<change xml:id="ch-1" when="2026-05-06" type="manutenzione">'
+            '<list type="operazione">'
+            '<item n="azione">sostituisci-prefisso</item>'
+            '<item n="attributo">xml:id</item>'
+            '<item n="da">ms_</item>'
+            '<item n="a">ms-</item>'
+            '</list></change></listChange></revisionDesc></teiHeader>'
+            '<text><body>'
+            '<listWit><witness xml:id="ms_A"/><witness xml:id="ms_B"/></listWit>'
+            '<p><app><rdg wit="#ms_A #ms_B">lezione</rdg></app></p>'
+            '</body></text></TEI>'
+        )
+        d = etree.ElementTree(etree.fromstring(xml.encode('utf-8')))
+        rapporto, dep = esegui_registro.esegui(d)
+        self.assertEqual(d.find('.//' + T + 'rdg').get('wit'), '#ms-A #ms-B')
+        self.assertEqual(dep, {'ms_A': 'ms-A', 'ms_B': 'ms-B'})
+        self.assertEqual(rapporto, [('ch-1', 'sostituisci-prefisso', 3, '')])
+
     def test_xml_id_rifiutato_senza_sostituisci_prefisso(self):
         for az, voce_a in (('sostituisci-valore', '<item n="a">nuovo</item>'), ('rimuovi-valore', '')):
             with self.subTest(azione=az):

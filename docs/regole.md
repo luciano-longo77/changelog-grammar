@@ -67,6 +67,15 @@ La tabella di deprecazione è un file JSON accanto al documento (`<documento>.de
 che associa ogni identificatore dismesso al suo successore: `{"vecchio-id": "nuovo-id"}`.
 La scrive `scripts/esegui_registro.py` quando rinomina gli identificatori.
 
+Quando rinomina gli identificatori con `sostituisci-prefisso`, `scripts/esegui_registro.py` aggiorna
+i rinvii locali (`#id`) in dieci attributi, fuori dal registro: `@ana`, `@target`, `@corresp`,
+`@change`, `@ref`, `@who`, `@hand`, `@resp`, `@source` e `@wit`. Gli altri attributi della TEI che
+contengono puntatori, per esempio `@facs`, `@rendition`, `@sameAs`, `@copyOf`, `@prev`, `@next` e
+`@spanTo`, restano invariati, come le voci del registro; un rinvio in uno di essi si aggiorna
+a mano. La rinomina non si esegue quando il prefisso d'arrivo comincia con quello di
+partenza (da `fase` a `fase-`), perché una seconda esecuzione rinominerebbe di nuovo gli stessi
+identificatori (`fase--1`); il rapporto la segnala come non eseguita.
+
 ## Convenzioni degli script (nessuna regola)
 
 | Convenzione | Fondamento | Natura |
