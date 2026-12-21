@@ -168,7 +168,7 @@ padding-bottom: 0.5rem;
 .nav-link-list a.active { color: var(--oro-scuro); }
 
 /* --- Pagina Documentazione --- */
-.layout-docs { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; margin-top: 2rem; }
+.layout-docs { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; margin-top: 2rem; align-items: start; }
 @media (max-width: 768px) {
 .layout-docs { grid-template-columns: 1fr; }
 .sidebar-docs { order: 2; }
@@ -178,9 +178,13 @@ background: var(--bianco);
 border: 1px solid var(--filo);
 padding: 1rem;
 border-radius: 4px;
-height: fit-content;
+/* In alto nella colonna, non allungato all'altezza del documento: così position: sticky ha spazio per
+   agire in tutti i browser, anche in quelli che ignorano height: fit-content. */
+align-self: start;
 position: sticky;
 top: 2rem;
+max-height: calc(100vh - 4rem);
+overflow-y: auto;
 }
 .menu-docs { list-style: none; padding: 0; margin: 0; }
 .menu-docs li { margin-bottom: 0.5rem; }
