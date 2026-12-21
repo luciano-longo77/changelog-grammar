@@ -83,8 +83,9 @@ Nella pagina lxml è la versione 6.0.2 di Pyodide 0.29.5; dalla riga di comando 
 ## Fedeltà all'articolo
 
 Il repository implementa ciò che l'articolo afferma. Dove l'articolo lascia aperto un dettaglio,
-la scelta è marcata come **precisazione** in [docs/regole.md](docs/regole.md) e registrata come
-decisione in `registro.xml`. Ciò che l'articolo non afferma è dichiarato come **estensione**.
+la scelta è marcata come **precisazione** in [docs/regole.md](docs/regole.md); quando è stata fissata
+con una decisione di progettazione, ne porta il numero, e la tabella in fondo a docs/regole.md collega
+ogni numero alla voce di `registro.xml` che la registra. Ciò che l'articolo non afferma è dichiarato come **estensione**.
 
 Estensioni implementate: l'interfaccia nel browser e la conversione di change log non TEI
 (uscita di `git log`, Keep a Changelog, Conventional Commits, testo libero in txt o md).

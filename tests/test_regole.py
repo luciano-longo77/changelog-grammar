@@ -105,7 +105,7 @@ class Regole(unittest.TestCase):
                     self.assertEqual(nostri, saxon(grado, doc))
 
     def test_castello(self):
-        # numeri del §5.4 e della fig. 23; release-edizione è una regola nuova (scarto 1), assente dalla fig. 23
+        # numeri del §5.4 e della fig. 23, compreso l'errore di release-edizione (uno per grado)
         with tempfile.TemporaryDirectory() as tmp:
             castello, stampa = converti(tmp)
             for riga in ('voci: 103 (release 1.0.0: 76; lista aperta: 27)', 'tipo dalla categoria di fase: 79',

@@ -38,6 +38,14 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-21-2" when="2026-12-21" who="#claude" type="correzione">Pagina di
+          documentazione: il menu laterale di pagina/docs.html sta in alto e resta fisso durante lo scorrimento
+          (pagina/stile.css, commit 0140d2b). docs/regole.md: la tabella «Decisioni e voci del registro» collega
+          ogni decisione 0.n alla voce che la registra (0.5, 0.6 e 0.8 in ch-2026-12-19-3; la 0.13 nella voce
+          di tipo aggiunta ch-2026-12-19-16; i numeri 0.9-0.11 non sono usati); la definizione di precisazione
+          e la frase corrispondente del README valgono per le sole precisazioni fissate con una decisione;
+          l'articolo è citato senza numero di versione. tests/test_regole.py: il commento di test_castello
+          conta release-edizione fra le regole della fig. 23.</change>
         <change xml:id="ch-2026-12-21" when="2026-12-21" who="#claude" type="correzione">Correzioni dalla
           verifica del 21 dicembre: pagina/costruisci.py tiene dentro la voce i blocchi di codice e i paragrafi
           rientrati, annida gli elenchi e continua la numerazione; pagina/docs-loader.js non aggiunge voci alla

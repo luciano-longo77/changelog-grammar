@@ -1,11 +1,13 @@
 # Le regole della grammatica e il loro fondamento
 
-Ogni regola rinvia al paragrafo dell'articolo che la afferma («Il miraggio della trasparenza», v7,
+Ogni regola rinvia al paragrafo dell'articolo che la afferma («Il miraggio della trasparenza»,
 cap. 3 e 5). La colonna **Natura** distingue tre casi:
 
 - **articolo**: la regola traduce un'affermazione esplicita dell'articolo;
 - **precisazione**: l'articolo afferma la regola ma lascia aperto un dettaglio, che qui si fissa
-  (con il numero della decisione presa durante la progettazione, registrata in `registro.xml`);
+  (quando il dettaglio è stato fissato con una decisione presa durante la progettazione, ne porta il
+  numero; la tabella «Decisioni e voci del registro», in fondo, collega ogni numero alla voce di
+  `registro.xml` che la registra);
 - **estensione**: la regola non è nell'articolo.
 
 L'identificatore è quello del `constraintSpec` negli ODD; nello Schematron compilato diventa
@@ -113,3 +115,25 @@ Restano a chi cura l'edizione e al lettore che la discute; la grammatica ne veri
 - Il grado adatto dipende dalla densità interpretativa dell'edizione (§5.4).
 - Le voci registrate non si riscrivono: la regola è di metodo; la storia di Git e il deposito la rendono controllabile, nessuno strumento la impone (§5.6, terza obiezione).
 - Anche le scelte sul registro vanno registrate (§5.6, sesta obiezione): questo repository lo fa in `registro.xml`.
+
+## Decisioni e voci del registro
+
+I numeri delle decisioni vengono dalla progettazione; `registro.xml` registra le decisioni con
+l'identificatore della voce.
+
+| Decisione | Voce di `registro.xml` | Tipo della voce | Che cosa fissa |
+|---|---|---|---|
+| 0.1 | `ch-2026-12-19-4` | decisione | la tabella di deprecazione resta in JSON; il controllo dei rinvii lo esegue `valida.py` |
+| 0.2 | `ch-2026-12-19-6` | decisione | il numero dell'ultima release coincide con `edition/@n` |
+| 0.3 | `ch-2026-12-19-5` | decisione | la motivazione indica esattamente un'opzione scelta |
+| 0.4 | `ch-2026-12-19-8` | decisione | il verso di lettura del registro a parità di data |
+| 0.5 | `ch-2026-12-19-3` | decisione | il nome della tassonomia `fase` è normativo |
+| 0.6 | `ch-2026-12-19-3` | decisione | l'identificatore `ch-AAAA-MM-GG[-n]` è una convenzione degli script |
+| 0.7 | `ch-2026-12-19-7` | decisione | la numerazione delle release parte da 0.0.0 |
+| 0.8 | `ch-2026-12-19-3` | decisione | il grado è un parametro dello strumento |
+| 0.12 | `ch-2026-12-19-15` | decisione | nessuna tabella dei tipi è predefinita per l'ingresso libero |
+| 0.13 | `ch-2026-12-19-16` | aggiunta | l'ingresso libero produce un documento TEI minimo completo |
+
+Le decisioni 0.5, 0.6 e 0.8 sono registrate in una sola voce. La 0.13 non ha una voce di tipo
+decisione: la registra la voce che aggiunge `converti_libero.py`. I numeri 0.9, 0.10 e 0.11 non sono usati
+nel repository.
