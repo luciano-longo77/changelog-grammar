@@ -26,13 +26,8 @@ function initDocs() {
         a.textContent = doc.titolo;
         a.className = 'menu-item';
         a.dataset.docId = doc.id;
-        
-        a.addEventListener('click', (e) => {
-            e.preventDefault();
-            loadDoc(doc.id);
-            updateActiveMenu(doc.id);
-        });
-        
+        // Il clic cambia solo l'àncora dell'indirizzo: la cronologia del browser riceve una voce
+        // sola, e il documento si carica dall'evento hashchange.
         li.appendChild(a);
         menu.appendChild(li);
     });
@@ -65,9 +60,6 @@ async function loadDoc(id) {
         viewer.innerHTML = htmlContent;
         currentDocId = id;
         updateActiveMenu(id);
-        
-        // Gestisci hashchange
-        history.pushState(null, '', '#' + id);
         
         // Scroll to top
         document.getElementById('contenuto-docs').scrollTop = 0;
@@ -126,9 +118,11 @@ function updateActiveMenu(id) {
 
 window.addEventListener('hashchange', () => {
     const hash = window.location.hash.replace('#', '');
-    if (DOCS.some(d => d.id === hash)) {
-        loadDoc(hash);
-        updateActiveMenu(hash);
+    // Senza àncora (ritorno all'indirizzo iniziale) si mostra il primo documento
+    const id = hash === '' ? DOCS[0].id : hash;
+    if (DOCS.some(d => d.id === id)) {
+        loadDoc(id);
+        updateActiveMenu(id);
     }
 });
 

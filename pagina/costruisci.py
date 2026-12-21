@@ -17,6 +17,11 @@ FILE = {  # percorso nel sito: percorso nel repository
 'docs-loader.js': 'pagina/docs-loader.js',
 'ponte.py': 'pagina/ponte.py', 
 'LICENSE': 'LICENSE',
+**{'caratteri/' + f: 'pagina/caratteri/' + f for f in (
+    'inter-latin.woff2', 'inter-latin-ext.woff2',
+    'cormorant-garamond-latin.woff2', 'cormorant-garamond-latin-ext.woff2',
+    'cormorant-garamond-corsivo-latin.woff2', 'cormorant-garamond-corsivo-latin-ext.woff2',
+    'OFL-inter.txt', 'OFL-cormorant-garamond.txt')},
 'scripts/genera_voce.py': 'scripts/genera_voce.py', 
 'scripts/converti_libero.py': 'scripts/converti_libero.py',
 'scripts/valida.py': 'scripts/valida.py',
@@ -89,21 +94,38 @@ def unisci_righe(righe):
 def parse_markdown_to_html(md_content, source_path):
     """
     Converte Markdown in HTML usando solo la libreria standard.
-    Supporta: Titoli (#), Paragrafi, Liste (-, *, 1.), Codice (```, `), Grassetto (**), Corsivo (*), Link ([]()), Tabelle (|).
+    Supporta: Titoli (#), Paragrafi, Liste (-, *, 1.) anche annidate, Codice (```, `), Grassetto (**),
+    Corsivo (*), Link ([]()), Tabelle (|).
+    Un elenco resta aperto fino alla prima riga non rientrata che non ne fa parte: un blocco di codice
+    o un paragrafo rientrati sotto una voce stanno dentro quella voce, e la numerazione continua.
     """
     lines = unisci_righe(md_content.split('\n'))
     html_lines = []
     in_code_block = False
     code_buffer = []
+    code_indent = 0
     in_table = False
     table_rows = []
-    in_list = False
-    list_type = None # 'ul' or 'ol'
-    
+    # Pila degli elenchi aperti: (tipo, rientro della voce, rientro del contenuto)
+    liste = []
+
+    def rientro(riga):
+        return len(riga) - len(riga.lstrip(' '))
+
+    def chiudi_liste(fino_a=0):
+        """Chiude gli elenchi della pila finché ne restano fino_a."""
+        while len(liste) > fino_a:
+            tipo = liste.pop()[0]
+            html_lines.append(f'</li></{tipo}>')
+
+    def dentro_voce(riga):
+        """True se la riga, per rientro, continua la voce di elenco aperta."""
+        return bool(liste) and rientro(riga) >= liste[-1][2]
+
     i = 0
     while i < len(lines):
         line = lines[i]
-        
+
         # Gestione blocchi di codice
         if line.strip().startswith('```'):
             if in_code_block:
@@ -112,23 +134,26 @@ def parse_markdown_to_html(md_content, source_path):
                 code_buffer = []
                 in_code_block = False
             else:
-                # Inizio blocco
+                # Inizio blocco: dentro la voce aperta se è rientrato sotto di essa
+                if liste and not dentro_voce(line):
+                    chiudi_liste()
+                if in_table:
+                    html_lines.append('</tbody></table>')
+                    in_table = False
+                    table_rows = []
+                code_indent = rientro(line)
                 in_code_block = True
             i += 1
             continue
-            
+
         if in_code_block:
-            code_buffer.append(line)
+            # Toglie il rientro del blocco, non quello interno al codice
+            togli = min(code_indent, rientro(line))
+            code_buffer.append(line[togli:])
             i += 1
             continue
 
-        # Chiudi liste aperte se la riga non è un elemento di lista
-        if in_list and not re.match(r'^\s*[-*]\s+', line) and not re.match(r'^\s*\d+\.\s+', line):
-            html_lines.append(f'</{list_type}>')
-            in_list = False
-            list_type = None
-
-        # Righe vuote
+        # Righe vuote: non chiudono gli elenchi, che restano aperti fino alla riga successiva
         if not line.strip():
             if in_table:
                 html_lines.append('</tbody></table>')
@@ -136,6 +161,48 @@ def parse_markdown_to_html(md_content, source_path):
                 table_rows = []
             i += 1
             continue
+
+        ul_match = re.match(r'^(\s*)([-*])\s+(.*)$', line)
+        ol_match = re.match(r'^(\s*)(\d+)\.\s+(.*)$', line)
+
+        # Liste
+        if ul_match or ol_match:
+            if ul_match:
+                tipo, ind, contenuto = 'ul', len(ul_match.group(1)), ul_match.group(3)
+                ind_contenuto = ind + len(ul_match.group(2)) + 1
+                numero = None
+            else:
+                tipo, ind, contenuto = 'ol', len(ol_match.group(1)), ol_match.group(3)
+                ind_contenuto = ind + len(ol_match.group(2)) + 2
+                numero = int(ol_match.group(2))
+            # Chiude gli elenchi più rientrati di questa voce
+            while liste and ind < liste[-1][1]:
+                chiudi_liste(len(liste) - 1)
+            apri = True
+            if liste and ind < liste[-1][2]:
+                # Stesso livello: la voce continua l'elenco, salvo che cambi il tipo
+                if liste[-1][0] == tipo:
+                    html_lines.append('</li>')
+                    apri = False
+                else:
+                    chiudi_liste(len(liste) - 1)
+            if apri:
+                # Nuovo elenco, di primo livello o annidato nella voce aperta
+                inizio = f' start="{numero}"' if numero not in (None, 1) else ''
+                html_lines.append(f'<{tipo}{inizio}>')
+                liste.append((tipo, ind, ind_contenuto))
+            html_lines.append(f'<li>{process_inline(contenuto, source_path)}')
+            i += 1
+            continue
+
+        # Paragrafo rientrato sotto una voce: resta nella voce
+        if dentro_voce(line):
+            html_lines.append(f'<p>{process_inline(line.strip(), source_path)}</p>')
+            i += 1
+            continue
+
+        # Ogni altra riga chiude gli elenchi aperti
+        chiudi_liste()
 
         # Titoli
         title_match = re.match(r'^(#{1,6})\s+(.*)$', line)
@@ -154,9 +221,9 @@ def parse_markdown_to_html(md_content, source_path):
             if not in_table:
                 in_table = True
                 html_lines.append('<table>')
-            
+
             cells = [c.strip() for c in line.strip('|').split('|')]
-            
+
             # Controlla se è la riga separatore (---)
             if all(re.match(r'^:?-+:?$', c) for c in cells if c):
                 # Header row detected previously
@@ -167,9 +234,9 @@ def parse_markdown_to_html(md_content, source_path):
                         html_lines.append(f'<th>{process_inline(cell, source_path)}</th>')
                     html_lines.append('</tr></thead><tbody>')
                     table_rows = [] # Reset per body
-                i += 1  # FIX: incrementa i per evitare loop infinito
+                i += 1
                 continue
-            
+
             if '<tbody>' in html_lines[-1] or html_lines[-1] == '</tr>':
                 # Riga del corpo della tabella
                 html_lines.append('<tr>')
@@ -185,39 +252,13 @@ def parse_markdown_to_html(md_content, source_path):
             html_lines.append('</tbody></table>')
             in_table = False
             # Non continuare, processa la riga corrente come normale
-            
-        # Liste
-        ul_match = re.match(r'^(\s*)[-*]\s+(.*)$', line)
-        ol_match = re.match(r'^(\s*)(\d+)\.\s+(.*)$', line)
-        
-        if ul_match:
-            indent = len(ul_match.group(1))
-            content = ul_match.group(2)
-            if not in_list:
-                list_type = 'ul'
-                html_lines.append('<ul>')
-                in_list = True
-            html_lines.append(f'<li>{process_inline(content, source_path)}</li>')
-            i += 1
-            continue
-            
-        if ol_match:
-            content = ol_match.group(3)
-            if not in_list:
-                list_type = 'ol'
-                html_lines.append('<ol>')
-                in_list = True
-            html_lines.append(f'<li>{process_inline(content, source_path)}</li>')
-            i += 1
-            continue
 
         # Paragrafo normale
         html_lines.append(f'<p>{process_inline(line, source_path)}</p>')
         i += 1
 
     # Chiusure eventuali
-    if in_list:
-        html_lines.append(f'</{list_type}>')
+    chiudi_liste()
     if in_table:
         html_lines.append('</tbody></table>')
 

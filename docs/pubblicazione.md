@@ -106,18 +106,22 @@ sotto `on:` in `.github/workflows/pages.yml`, come spiega il commento in testa a
 
 ## 9. Inserimento del DOI nel README e in CITATION.cff
 
-Usa il **concept DOI**, che resta valido per le versioni successive, nella forma `10.5281/zenodo.NNNNNNN`.
+Passo eseguito il 20 dicembre 2026 con il commit `98c0fe1`. Il deposito su Zenodo ha il DOI di tutte
+le versioni (*concept DOI*) `10.5281/zenodo.25444125` e il DOI della versione 1.0.0
+`10.5281/zenodo.25444126`; i punti che seguono registrano ciò che è stato fatto.
+
+Usa il **concept DOI**, che resta valido per le versioni successive: `10.5281/zenodo.25444125`.
 
 1. Nel README, sezione «Citazione», sostituisci la frase sul DOI futuro con:
    ```
-   DOI: [10.5281/zenodo.NNNNNNN](https://doi.org/10.5281/zenodo.NNNNNNN)
+   DOI: [10.5281/zenodo.25444125](https://doi.org/10.5281/zenodo.25444125)
    ```
 2. In `CITATION.cff`, dopo `version`, aggiungi:
    ```yaml
-   doi: "10.5281/zenodo.NNNNNNN"
+   doi: "10.5281/zenodo.25444125"
    identifiers:
      - type: doi
-       value: "10.5281/zenodo.NNNNNNN"
+       value: "10.5281/zenodo.25444125"
        description: "DOI di tutte le versioni (concept DOI) su Zenodo"
    ```
    e controlla che il file sia valido:

@@ -100,6 +100,13 @@ Estensioni implementate: l'interfaccia nel browser e la conversione di change lo
 
 - Script e pagina (`scripts/`, `tests/`, `pagina/`): MIT, vedi [LICENSE](LICENSE).
 - ODD, schemi Schematron, documentazione ed esempi: CC BY 4.0, vedi [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt).
+- Registro delle decisioni e metadati di citazione (`registro.xml`, `CITATION.cff`): CC BY 4.0, vedi
+  [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt). Il campo `license` di `CITATION.cff` dichiara la sola
+  MIT perché Zenodo vi legge una licenza soltanto (vedi [docs/pubblicazione.md](docs/pubblicazione.md), passo 7).
+- Caratteri della pagina (`pagina/caratteri/`: Cormorant Garamond e Inter, gli stessi file che il sito
+  luciano-longo77.github.io carica da Google Fonts): SIL Open Font License 1.1, vedi
+  [OFL-cormorant-garamond.txt](pagina/caratteri/OFL-cormorant-garamond.txt) e
+  [OFL-inter.txt](pagina/caratteri/OFL-inter.txt).
 
 ## Citazione
 

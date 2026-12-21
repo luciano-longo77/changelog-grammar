@@ -38,6 +38,16 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-21" when="2026-12-21" who="#claude" type="correzione">Correzioni dalla
+          verifica del 21 dicembre: pagina/costruisci.py tiene dentro la voce i blocchi di codice e i paragrafi
+          rientrati, annida gli elenchi e continua la numerazione; pagina/docs-loader.js non aggiunge voci alla
+          cronologia del browser a ogni caricamento; pagina/docs.html in italiano, con il piè di pagina proprio
+          della documentazione; docs/pubblicazione.md, passo 9, con il DOI 10.5281/zenodo.25444125 al posto dei
+          segnaposto e la nota che il passo è stato eseguito con il commit 98c0fe1; README con la licenza di
+          registro.xml e di CITATION.cff. Stile della pagina (pagina/stile.css, index.html, docs.html) allineato al
+          sito luciano-longo77.github.io: fondo #f8fafc e testo #0f172a, testata con la sfumatura e il filo dorato
+          di #navbar, Cormorant Garamond e Inter serviti da pagina/caratteri/ (SIL OFL 1.1), oro #947a4b per filo,
+          bordi e accenti e #7a633d per collegamenti e testo oro (contrasto AA da 5,0:1 in su).</change>
         <change xml:id="ch-2026-12-20-6" when="2026-12-20" who="#claude" type="aggiunta">Pagina di documentazione nel sito (pagina/docs.html e pagina/docs-loader.js): mostra README.md, docs/regole.md, docs/sintassi-della-voce.md, docs/scheda.md e docs/pubblicazione.md, convertiti in HTML da pagina/costruisci.py con la sola libreria standard; barra di navigazione comune con la pagina di conversione e validazione; stile del sito accademico in pagina/stile.css. Codice scritto con Qwen e corretto da Claude.</change>
         <change xml:id="ch-2026-12-20-5" when="2026-12-20" who="#claude" type="aggiunta">docs/scheda.md:
           scheda descrittiva del repository secondo lo schema dei metapaper del Journal of Open Research
