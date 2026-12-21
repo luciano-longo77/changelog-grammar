@@ -51,7 +51,7 @@ La scheda descrittiva del repository (implementazione, controllo di qualità, di
 - `esempi/messaggi/`: messaggi d'esempio per `genera_voce.py`, fra cui quello della fig. 24.
 - `esempi/esempio-complesso.xml`: un registro d'esempio, costruito con voci del *Castello dell'anima* e valido ai gradi genetico e complesso. Al grado base dà un errore atteso: contiene le fasi `genesi`, che solo il grado genetico ammette.
 - `registro.xml`: il registro delle decisioni di questo repository, tenuto secondo la grammatica (grado base).
-- `esempi/castello/`: la testata TEI del *Castello dell'anima* al commit 48f8e53 del repository [castello-anima-TEI-IA](https://github.com/luciano-longo77/castello-anima-TEI-IA) (CC BY 4.0), letta senza modificarla, e la tabella che colloca le sue 42 categorie di fase sotto i sei tipi. Servono come esempio e come prova, non fanno parte della grammatica.
+- `esempi/castello/`: la testata TEI del *Castello dell'anima* al commit 48f8e53 del repository [castello-anima-TEI-IA](https://github.com/luciano-longo77/castello-anima-TEI-IA) (CC BY 4.0), letta senza modificarla, e la tabella che colloca le sue 42 categorie di fase sotto i sei tipi. Servono come esempio e come prova, non fanno parte della grammatica. Lo schema `tei_all.rng` dichiarato nel file della testata appartiene al repository di origine e non è incluso qui.
 - `tests/`: prove della specifica e delle regole: un caso negativo per ogni regola (`tests/casi_negativi.py`), la controprova con Saxon (obbligatoria in CI, `RICHIEDI_SAXON=1`), la conversione e la validazione del *Castello*, i numeri che l'articolo dichiara (`tests/test_trasformazioni.py`) e l'ingresso libero (`tests/test_ingresso.py`).
 
 ## Uso

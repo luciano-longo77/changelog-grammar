@@ -54,7 +54,7 @@ Avvertimento: la voce è conforme ma migliorabile (fig. 23).
 | `motivazione-2` | `ptr type="sostituisce"` rinvia a una voce esistente, non posteriore | errore | §3.6; §5.4; fig. 22 | articolo |
 | `operazione` | la manutenzione ha `list type="operazione"` | avvertimento | §5.4; fig. 23 | articolo |
 | `operazione-2` | l'azione è `sostituisci-prefisso`, `sostituisci-valore` o `rimuovi-valore`; sono dichiarati l'attributo e il valore di partenza | errore | §5.2 (terzo modello); §5.5 | articolo; i nomi degli elementi e delle azioni sono una precisazione |
-| `operazione-2` | è dichiarato il valore d'arrivo (`item n="a"`), salvo la rimozione | errore | §5.2; §5.6, seconda obiezione | articolo |
+| `operazione-2` | è dichiarato il valore d'arrivo (`item n="a"`), salvo la rimozione | errore | §5.2; §5.6, seconda obiezione | articolo (decisione `ch-2026-12-19-10`) |
 | `correzione-locale` | una manutenzione collegata con `@corresp` a una correzione è eseguibile solo se il valore da sostituire o rimuovere compare nel solo luogo indicato dal `@target` della correzione | errore | §5.5 | articolo; il collegamento con `@corresp` è una precisazione |
 
 ## Controllo eseguito da `scripts/valida.py`, a ogni grado
@@ -73,10 +73,10 @@ La scrive `scripts/esegui_registro.py` quando rinomina gli identificatori.
 |---|---|---|
 | Identificatore della voce `ch-AAAA-MM-GG`, con suffisso `-2`, `-3`… per le voci dello stesso giorno | fig. 22, 24 | precisazione (decisione 0.6) |
 | Le manutenzioni si eseguono dalla più antica alla più recente; a parità di data, secondo la posizione nel registro letto dal basso verso l'alto | §5.6, seconda obiezione | precisazione del verso (decisione 0.4) |
-| `rilascia.py` numera da 0.0.0 e aggiorna `edition/@n`; non lascia una lista aperta vuota (non sarebbe valida in TEI): la nuova nasce con la prossima voce; la lista aperta deve stare in cima al `revisionDesc` | §5.5; §5.6 | precisazione (decisioni 0.2, 0.7) |
+| `rilascia.py` numera da 0.0.0 e aggiorna `edition/@n`; non lascia una lista aperta vuota (non sarebbe valida in TEI): la nuova nasce con la prossima voce; la lista aperta deve stare in cima al `revisionDesc` | §5.5; §5.6 | articolo (decisione 0.2); la numerazione da 0.0.0 è una precisazione (decisione 0.7), come la gestione della lista aperta |
 | `genera_voce.py` ricava data e agente dal commit; l'agente è riconosciuto dal nome o da `idno type="git"` | §5.5, fig. 24 | precisazione |
 | `esegui_registro.py` esegue una manutenzione collegata a una correzione solo se il valore compare nel solo luogo indicato dalla correzione; altrimenti la segnala come non eseguita | §5.6, seconda obiezione | precisazione (regola `correzione-locale`) |
-| `esegui_registro.py` riprende la tabella di deprecazione del documento d'ingresso e la estende | §5.6, terza obiezione | precisazione (decisione 0.1) |
+| `esegui_registro.py` riprende la tabella di deprecazione del documento d'ingresso e la estende | §5.6, terza obiezione | articolo (decisione 0.1) |
 | `converti_tei.py` converte con una tabella di mappatura dichiarata; `converti_castello.py` ne è una configurazione d'esempio | §5.4 | articolo; la separazione fra motore e configurazione è implementazione |
 | Il grado è un parametro di `valida.py`, non una dichiarazione nel documento | — | precisazione (decisione 0.8) |
 | Lo Schematron è eseguito da elementpath; Saxon (`sch2xsl.py`) è la controprova: le prove esigono esiti identici sui due motori | §5.4 («un solo validatore») | implementazione |
@@ -133,7 +133,9 @@ l'identificatore della voce.
 | 0.8 | `ch-2026-12-19-3` | decisione | il grado è un parametro dello strumento |
 | 0.12 | `ch-2026-12-19-15` | decisione | nessuna tabella dei tipi è predefinita per l'ingresso libero |
 | 0.13 | `ch-2026-12-19-16` | aggiunta | l'ingresso libero produce un documento TEI minimo completo |
+| senza numero | `ch-2026-12-19-10` | decisione | la manutenzione dichiara il valore d'arrivo, salvo la rimozione |
 
 Le decisioni 0.5, 0.6 e 0.8 sono registrate in una sola voce. La 0.13 non ha una voce di tipo
 decisione: la registra la voce che aggiunge `converti_libero.py`. I numeri 0.9, 0.10 e 0.11 non sono usati
-nel repository.
+nel repository. La decisione sul valore d'arrivo non ha numero: le regole la citano con
+l'identificatore della voce.

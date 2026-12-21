@@ -38,6 +38,13 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-21-3" when="2026-12-21" who="#claude" type="correzione">docs/regole.md:
+          una sola natura per ogni decisione. Le decisioni 0.1 e 0.2 sono «articolo (decisione 0.n)» in tutte
+          le righe che le citano; nella riga di rilascia.py la numerazione da 0.0.0 resta una precisazione
+          (decisione 0.7). Il valore d'arrivo della manutenzione (operazione-2) rinvia alla sua decisione,
+          ch-2026-12-19-10, che entra nella tabella «Decisioni e voci del registro» come decisione senza
+          numero. README: lo schema tei_all.rng dichiarato dalla testata del Castello in esempi/castello/
+          appartiene al repository di origine e non è incluso qui; il file resta invariato.</change>
         <change xml:id="ch-2026-12-21-2" when="2026-12-21" who="#claude" type="correzione">Pagina di
           documentazione: il menu laterale di pagina/docs.html sta in alto e resta fisso durante lo scorrimento
           (pagina/stile.css, commit 0140d2b). docs/regole.md: la tabella «Decisioni e voci del registro» collega
