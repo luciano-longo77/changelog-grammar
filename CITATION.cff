@@ -5,8 +5,9 @@ abstract: >-
   Grammatica TEI del change log in tre gradi cumulativi (base, genetico, complesso),
   scritta come tre ODD in catena che restringono elementi TEI esistenti, con le regole
   Schematron compilate e gli script che validano, generano ed eseguono le voci e chiudono
-  le release. Deposito degli ODD e degli script proposti nel cap. 5 di «Il miraggio della
-  trasparenza». Come estensioni, converte change log non TEI (git log, Keep a Changelog,
+  le release. Nasce da uno studio di Luciano Longo sull'epistemologia del change log
+  nelle edizioni digitali, in corso di pubblicazione; questo repository ne raccoglie gli ODD
+  e gli script. Come estensioni, converte change log non TEI (git log, Keep a Changelog,
   Conventional Commits, txt, md) e offre un'interfaccia nel browser.
   A TEI grammar for change logs in three cumulative grades (basic, genetic, complex):
   ODD customisations, compiled Schematron rules, scripts to validate, generate and execute
@@ -35,12 +36,3 @@ keywords:
   - Schematron
   - digital scholarly edition
   - mediation philology
-references:
-  - type: article
-    status: in-preparation
-    title: "Il miraggio della trasparenza: epistemologia delle Digital Humanities, etica del change log e produzione di verità situate (situated truth)"
-    authors:
-      - given-names: Luciano
-        family-names: Longo
-        orcid: "https://orcid.org/0009-0005-7557-7546"
-    notes: "Articolo in preparazione; il cap. 5 descrive la grammatica che questo repository implementa."

@@ -1,10 +1,7 @@
 # changelog-grammar
 
 Grammatica TEI del change log (registro delle modifiche) in tre gradi cumulativi: base,
-genetico, complesso. È la proposta del cap. 5 dell'articolo di Luciano Longo «Il miraggio della
-trasparenza: epistemologia delle Digital Humanities, etica del change log e produzione di
-verità situate (situated truth)» (in preparazione), di cui questo repository è il deposito
-degli ODD e degli script.
+genetico, complesso. Nasce da uno studio di Luciano Longo sull'epistemologia del change log nelle edizioni digitali, in corso di pubblicazione; questo repository ne raccoglie gli ODD e gli script.
 
 La grammatica restringe elementi che la TEI già possiede (`<revisionDesc>`, `<listChange>`,
 `<change>`, `<list>`, `<ptr>`) senza introdurne di nuovi: un registro conforme resta un
@@ -122,7 +119,7 @@ three chained ODD customisations that restrict existing TEI elements without add
 It turns a revision log into a decision layer: every entry is dated, attributed, typed against
 a closed list of six types, linked to the parts of the edition it affects, and, at the complex
 grade, carries a structured rationale (question, options, criterion). The rules compile to
-Schematron and are validated by a pure-Python engine that also runs in the browser. This
-repository is the deposit of the ODD files and scripts proposed in chapter 5 of Luciano Longo's
-article «Il miraggio della trasparenza» (forthcoming). Version 1.0.0; TEI P5 Guidelines 4.12.0.
+Schematron and are validated by a pure-Python engine that also runs in the browser. It
+originates in a study by Luciano Longo on the epistemology of the change log in digital editions,
+forthcoming; this repository collects its ODD files and scripts. Version 1.0.0; TEI P5 Guidelines 4.12.0.
 Documentation is in Italian.

@@ -1,7 +1,7 @@
 # Le regole della grammatica e il loro fondamento
 
-Ogni regola rinvia al paragrafo dell'articolo che la afferma («Il miraggio della trasparenza»,
-cap. 3 e 5). La colonna **Natura** distingue tre casi:
+Ogni regola rinvia al paragrafo che la afferma nello studio di Luciano Longo sull'epistemologia del
+change log nelle edizioni digitali, in corso di pubblicazione (capp. 3 e 5). La colonna **Natura** distingue tre casi:
 
 - **articolo**: la regola traduce un'affermazione esplicita dell'articolo;
 - **precisazione**: l'articolo afferma la regola ma lascia aperto un dettaglio, che qui si fissa
