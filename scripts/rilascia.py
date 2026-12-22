@@ -59,4 +59,8 @@ def main(f, when, tag=None):
 if __name__ == '__main__':
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    main(*sys.argv[1:4])
+    try:
+        main(*sys.argv[1:4])
+    except (etree.XMLSyntaxError, OSError, ValueError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)

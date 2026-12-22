@@ -7,7 +7,8 @@ La mappa (JSON) colloca le categorie della tassonomia di fase (xml:id="fase") so
 (le chiavi che cominciano con "_" sono note). La tabella è a sua volta una decisione da registrare (§5.4).
 
 Che cosa fa in automatico (§5.4):
- - crea le sei categorie superiori fase-<tipo> e vi colloca le categorie della mappa;
+ - crea le sei categorie superiori fase-<tipo>, se mancano, e vi colloca le categorie della mappa;
+   applicato alla propria uscita non cambia nulla;
  - dà un identificatore ch-AAAA-MM-GG[-n] alle voci che non lo hanno;
  - ricava il tipo di ogni voce dalla sua categoria di fase, o da altre categorie se la configurazione lo dice;
  - con la configurazione, dichiara gli agenti automatici e collega le loro voci alla validazione che le segue;
@@ -33,8 +34,10 @@ def converti(d, mappa, altre=None, automatici=(), validazione=None, release=None
     tx = [t for t in d.iter(T + 'taxonomy') if t.get(X + 'id') == 'fase'][0]
     cats = {c.get(X + 'id'): c for c in tx.iter(T + 'category')}
     for k in TIPI:
-        sup = etree.SubElement(tx, T + 'category'); sup.set(X + 'id', 'fase-' + k)
-        etree.SubElement(sup, T + 'catDesc').text = k
+        sup = cats.get('fase-' + k)  # già presente se il documento è stato convertito: non si duplica
+        if sup is None:
+            sup = etree.SubElement(tx, T + 'category'); sup.set(X + 'id', 'fase-' + k)
+            etree.SubElement(sup, T + 'catDesc').text = k
         for c in mappa.get(k, []):
             sup.append(cats[c])
     for o in d.iter(T + 'org'):
@@ -85,7 +88,7 @@ def converti(d, mappa, altre=None, automatici=(), validazione=None, release=None
         (rel if rel is not None and c.get('when') <= release[1] else aperta).append(c)
     if len(aperta):  # un listChange vuoto non è valido in TEI
         rd.append(aperta)
-    if rel is not None:
+    if rel is not None and len(rel.findall(T + 'change')):  # riconvertendo, nessuna voce resta sciolta
         rd.append(rel)
     righe = ['voci: %d (release %s: %d; lista aperta: %d)' % (len(ch), release[0] if release else '-',
              len(rel.findall(T + 'change')) if rel is not None else 0, len(aperta))]
@@ -105,4 +108,8 @@ def main(src, mappa, out, **config):
 if __name__ == '__main__':
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
-    main(*sys.argv[1:4])
+    try:
+        main(*sys.argv[1:4])
+    except (etree.XMLSyntaxError, OSError, ValueError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)

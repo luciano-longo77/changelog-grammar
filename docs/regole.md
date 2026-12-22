@@ -23,11 +23,13 @@ Avvertimento: la voce è conforme ma migliorabile (fig. 23).
 | `attributi` | `@type` è uno dei sei tipi: decisione, aggiunta, correzione, manutenzione, controllo, dichiarazione | errore | §5.4 | articolo |
 | `attributi` | `listChange/@type` vale `release` o `aperta` (al grado genetico anche `genesi`) | errore | §5.4 («lista aperta»), §5.5 | articolo; il valore `aperta` è una precisazione |
 | `voce-identificata` | ogni voce ha `@xml:id` | errore | §5.4 («ogni voce vi porta un identificatore»); fig. 22 | articolo |
+| `data` | `@when` di ogni voce del registro e la data di chiusura di ogni release sono date valide: `AAAA`, `AAAA-MM`, `AAAA-MM-GG` o data con l'ora | errore | — | estensione (voce `ch-2026-12-22`): la grammatica non valida il documento contro lo schema TEI, e la regola è più stretta del tipo di dato TEI di `@when` (`teidata.temporal.w3c`, in `att.datable.w3c`), che ammette anche date senza anno (`--MM-GG`, `--MM`, `---GG`) e l'ora sola (`hh:mm:ss`); la regola le rifiuta perché una voce del registro deve potersi collocare nel tempo, e su quella collocazione lavorano l'ordine di esecuzione delle manutenzioni, il confronto della decisione rivista con quella che sostituisce (`motivazione-2`) e la data di chiusura delle release |
 | `release-forma` | la release ha `@n` nella forma maggiore.minore.correzione e la data di chiusura in `desc/date/@when` | errore | §3.6; §5.5 | articolo |
 | `release-numero` | il numero di ogni release corrisponde ai tipi delle sue voci rispetto alla release precedente: almeno una decisione → maggiore; almeno un'aggiunta → minore; altrimenti → correzione | errore | §5.5; fig. 26 | articolo |
 | `release-numero` | la prima release si confronta con 0.0.0 | errore | §5.5 | precisazione (decisione 0.7) |
 | `registro-in-release` | nessuna voce sta sciolta nel registro: ciascuna appartiene a una release o alla lista aperta | errore | §5.4 | articolo |
 | `registro-in-release` | il registro ha al massimo una lista aperta | errore | §5.4 | precisazione |
+| `registro-in-release-2` | nessuna voce ha fra i suoi antenati un `listChange` senza `@type`, nemmeno quando sta in una release o nella lista aperta racchiusa in un contenitore senza tipo; un tipo non previsto lo segnala `attributi` | errore | §5.4 | articolo; il caso del `listChange` senza tipo è una precisazione (voce `ch-2026-12-22`) |
 | `release-edizione` | il numero dell'ultima release (la prima del registro) coincide con `edition/@n` in `editionStmt` | errore | §5.6, quarta obiezione | articolo (decisione 0.2) |
 
 ## Grado genetico (`odd/changelog-genetico.odd.xml`, eredita il base)
@@ -84,11 +86,11 @@ identificatori (`fase--1`); il rapporto la segnala come non eseguita.
 | Le manutenzioni si eseguono dalla più antica alla più recente; a parità di data, secondo la posizione nel registro letto dal basso verso l'alto | §5.6, seconda obiezione | precisazione del verso (decisione 0.4) |
 | `rilascia.py` numera da 0.0.0 e aggiorna `edition/@n`; non lascia una lista aperta vuota (non sarebbe valida in TEI): la nuova nasce con la prossima voce; la lista aperta deve stare in cima al `revisionDesc` | §5.5; §5.6 | articolo (decisione 0.2); la numerazione da 0.0.0 è una precisazione (decisione 0.7), come la gestione della lista aperta |
 | `genera_voce.py` ricava data e agente dal commit; l'agente è riconosciuto dal nome o da `idno type="git"` | §5.5, fig. 24 | precisazione |
-| `esegui_registro.py` esegue una manutenzione collegata a una correzione solo se il valore compare nel solo luogo indicato dalla correzione; altrimenti la segnala come non eseguita | §5.6, seconda obiezione | precisazione (regola `correzione-locale`) |
+| `esegui_registro.py` esegue una manutenzione collegata a una correzione solo se il valore compare nel solo luogo indicato dalla correzione; altrimenti la segnala come non eseguita | §5.5 («soltanto quando il valore da sostituire compare nel solo luogo indicato») | precisazione (regola `correzione-locale`) |
 | `esegui_registro.py` riprende la tabella di deprecazione del documento d'ingresso e la estende | §5.6, terza obiezione | articolo (decisione 0.1) |
 | `converti_tei.py` converte con una tabella di mappatura dichiarata; `converti_castello.py` ne è una configurazione d'esempio | §5.4 | articolo; la separazione fra motore e configurazione è implementazione |
 | Il grado è un parametro di `valida.py`, non una dichiarazione nel documento | — | precisazione (decisione 0.8) |
-| Lo Schematron è eseguito da elementpath; Saxon (`sch2xsl.py`) è la controprova: le prove esigono esiti identici sui due motori | §5.4 («un solo validatore») | implementazione |
+| Lo Schematron è eseguito da elementpath; Saxon (`sch2xsl.py`) è la controprova: le prove esigono esiti identici sui due motori | §5.4 («Le regole sono eseguite dalla libreria Python elementpath, e un secondo processore XML, Saxon, ripete la validazione per controprova») | articolo; il confronto degli esiti è implementazione |
 | Il contesto di una regola si valuta come `//(contesto)`; le prove verificano che ogni contesto sia un pattern di percorso (nomi e `*` uniti da `/` e `//`, con predicati, in unione con `\|`), per il quale l'emulazione è esatta | — | implementazione |
 | I percorsi assoluti di soli nomi (per esempio `//tei:category`) si calcolano una volta per documento: il risultato non dipende dal nodo di contesto | — | implementazione |
 

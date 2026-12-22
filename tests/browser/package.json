@@ -1,0 +1,9 @@
+{
+  "name": "changelog-grammar-prova-pagina",
+  "private": true,
+  "description": "Prova facoltativa della pagina in Edge: npm install in questa cartella, poi node prova_pagina.mjs",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

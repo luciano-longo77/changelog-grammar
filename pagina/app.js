@@ -83,8 +83,17 @@ function scarica() {
 $('file').addEventListener('change', async () => {
   const f = $('file').files[0];
   if (!f) return;
-  $('testo').value = await f.text();
   nome = f.name;
+  try {  // come la riga di comando: un file che non è in UTF-8 si rifiuta, non si legge con caratteri sostitutivi
+    $('testo').value = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+  } catch {
+    $('testo').value = '';
+    $('esito').hidden = false;
+    $('risultati').hidden = true;
+    $('errore').hidden = false;
+    $('errore').textContent = 'Il file ' + f.name + ' non è in UTF-8: salvalo in UTF-8 e caricalo di nuovo.';
+    stato('Errore.');
+  }
 });
 $('carica-esempio').addEventListener('click', async () => {
   const p = $('esempio').value;

@@ -38,6 +38,36 @@
     </profileDesc>
     <revisionDesc>
       <listChange type="aperta">
+        <change xml:id="ch-2026-12-22" when="2026-12-22" who="#claude" type="aggiunta">Prove di
+          falsificabilità e tenuta e correzione dei difetti che hanno trovato; descrizione in docs/prove.md e
+          nella sezione «Prove» del README. Prove nuove: tests/test_falsificabilita.py (un caso positivo minimo
+          per grado, un caso negativo minimo per ogni asserzione dei tre gradi e per i rinvii, controprova di
+          Saxon: nessuna regola non falsificabile, due asserzioni del grado complesso non isolabili);
+          tests/test_reali.py con esempi/reali/ (testate di ELTeC, CC BY 4.0, e DraCor, CC0; Perseus escluso
+          per la licenza CC BY-SA 4.0); tests/test_tenuta.py; tests/test_proprieta.py; tests/test_browser.py e
+          tests/browser/, la prova della pagina in Edge portata nel repository come facoltativa. Correzioni, ognuna
+          con una prova che falliva prima e passa dopo: (1) valida.py, converti_tei.py, converti_castello.py,
+          converti_libero.py, esegui_registro.py, rilascia.py e genera_voce.py, davanti a un ingresso
+          illeggibile, scrivono «errore: …» ed escono con 2 invece di una traccia Python, senza scrivere uscite;
+          (2) converti_libero.py rifiuta un ingresso senza voci invece di scrivere un registro vuoto; (3) nuova
+          regola data nel grado base (odd/changelog-base.odd.xml, docs/regole.md, tests/casi_negativi.py):
+          @when delle voci e data di chiusura delle release sono date valide, con l'anno, più strette del tipo
+          di dato TEI, che ammette anche date senza anno e l'ora sola; motivazione-2 confronta il giorno
+          e non si ferma più su una data impossibile; schemi ricompilati; (4) converti_libero.py ricava
+          l'identificatore dal solo giorno quando @when porta l'ora; (5) pagina/app.js rifiuta al caricamento un
+          file che non è in UTF-8; (6) converti_tei.py riusa le categorie superiori già presenti e, applicato
+          alla propria uscita, non cambia nulla; (7) nuova regola registro-in-release-2 nel grado base
+          (docs/regole.md, tests/casi_negativi.py): una voce che ha fra i suoi antenati un listChange senza @type va
+          segnalata, anche quando il contenitore senza tipo racchiude una release o la lista aperta, come
+          le nove di DraCor (esito atteso aggiornato in tests/test_reali.py e in esempi/reali/README.md).
+          Nessuna debolezza resta aperta. La conversione e la validazione dell'esempio del Castello danno gli
+          stessi esiti di v1.0.0 (79, 14, 7 e 10; fig. 23). docs/scheda.md: 72 prove; docs/prove.md entra
+          nella pagina di documentazione. docs/regole.md: due rinvii all'articolo allineati al testo corrente
+          (la correzione locale eseguibile al §5.5; l'esecuzione con elementpath e la controprova di Saxon al
+          §5.4, convenzione che diventa di natura «articolo»). La voce registra anche il commit 322b7b7, che non ne aveva una: README.md, docs/regole.md,
+          docs/scheda.md, pagina/index.html, pagina/docs.html e CITATION.cff rinviano allo studio di
+          riferimento senza titolo né capitolo, e CITATION.cff non elenca più lo studio fra i riferimenti, da
+          aggiungere con il DOI all'uscita.</change>
         <change xml:id="ch-2026-12-21-4" when="2026-12-21" who="#claude" type="correzione">Interventi dal
           referaggio esterno, verificato a 50ca42a. scripts/esegui_registro.py: sostituisci-prefisso su
           xml:id non si esegue quando il prefisso d'arrivo comincia con quello di partenza (fase → fase-),

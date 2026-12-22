@@ -41,7 +41,8 @@ MD_FILES = {
     'docs/regole.md': 'docs/regole.html',
     'docs/sintassi-della-voce.md': 'docs/sintassi-della-voce.html',
     'docs/scheda.md': 'docs/scheda.html',
-    'docs/pubblicazione.md': 'docs/pubblicazione.html'
+    'docs/pubblicazione.md': 'docs/pubblicazione.html',
+    'docs/prove.md': 'docs/prove.html'
 }
 
 # Mappa per link interni
@@ -50,7 +51,8 @@ MD_TO_ANCHOR = {
     'docs/regole.md': '#regole',
     'docs/sintassi-della-voce.md': '#sintassi',
     'docs/scheda.md': '#scheda',
-    'docs/pubblicazione.md': '#pubblicazione'
+    'docs/pubblicazione.md': '#pubblicazione',
+    'docs/prove.md': '#prove'
 }
 
 def slugify(text):

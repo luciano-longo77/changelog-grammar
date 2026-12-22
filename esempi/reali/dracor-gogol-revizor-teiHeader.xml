@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="rus000054" xml:lang="ru">
+<teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Ревизор</title>
+        <title xml:lang="en">The Government Inspector</title>
+        <title type="sub">Комедия в пяти действиях</title>
+        <title type="sub" xml:lang="en">A Comedy in Five Acts</title>
+        <author>
+          <persName>
+            <forename>Николай</forename>
+            <forename type="patronym">Васильевич</forename>
+            <surname>Гоголь</surname>
+          </persName>
+          <persName xml:lang="en">
+            <forename>Nikolai</forename>
+            <surname>Gogol</surname>
+          </persName>
+          <idno type="wikidata">Q43718</idno>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher xml:id="dracor">DraCor</publisher>
+        <availability>
+          <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="digitalSource">
+          <name>Интернет-библиотека Алексея Комарова</name>
+          <idno type="URL">http://ilibrary.ru/text/473/index.html</idno>
+          <availability status="free">
+            <p>In the public domain.</p>
+          </availability>
+          <bibl type="originalSource">
+            <title>Н. В. Гоголь. Собрание сочинений в 9 т. Т. 4. М.: Русская книга, 1994.</title>
+          </bibl>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="gorodnichij" sex="MALE">
+            <persName>Городничий</persName>
+            <persName xml:lang="de">Polizeimeister</persName>
+          </person>
+          <person xml:id="ammos_fedorovich_ljapkin_tjapkin" sex="MALE">
+            <persName>Аммос Федорович</persName>
+            <persName xml:lang="de">Richter</persName>
+          </person>
+          <person xml:id="artemij_filippovich_zemljanika" sex="MALE">
+            <persName>Артемий Филиппович Земляника</persName>
+            <persName xml:lang="de">Kurator</persName>
+          </person>
+          <person xml:id="luka_lukich" sex="MALE">
+            <persName>Лука Лукич</persName>
+            <persName xml:lang="de">Schulinspektor</persName>
+          </person>
+          <person xml:id="lekar" sex="MALE">
+            <persName>Лекарь Христиан Иванович</persName>
+            <persName xml:lang="de">Arzt</persName>
+          </person>
+          <person xml:id="pochtmejster" sex="MALE">
+            <persName>Почтмейстер</persName>
+            <persName xml:lang="de">Postmeister</persName>
+          </person>
+          <person xml:id="bobchinskij" sex="MALE">
+            <persName>Бобчинский</persName>
+            <persName xml:lang="de">Bobtschinskij</persName>
+          </person>
+          <person xml:id="dobchinskij" sex="MALE">
+            <persName>Добчинский</persName>
+            <persName xml:lang="de">Dobtschinskij</persName>
+          </person>
+          <person xml:id="svistunov" sex="MALE">
+            <persName>Свистунов</persName>
+            <persName xml:lang="de">Swistunow</persName>
+          </person>
+          <person xml:id="chastnyj_pristav" sex="MALE">
+            <persName>Частный пристав</persName>
+            <persName xml:lang="de">Polizeiaufseher</persName>
+          </person>
+          <person xml:id="anna_andreevna" sex="FEMALE">
+            <persName>Анна Андреевна</persName>
+            <persName xml:lang="de">Anna Andrejewna</persName>
+          </person>
+          <person xml:id="marja_antonovna" sex="FEMALE">
+            <persName>Марья Антоновна</persName>
+            <persName xml:lang="de">Marja Antonowna</persName>
+          </person>
+          <person xml:id="osip" sex="MALE">
+            <persName>Осип</persName>
+            <persName xml:lang="de">Ossip</persName>
+          </person>
+          <person xml:id="hlestakov" sex="MALE">
+            <persName>Хлестаков</persName>
+            <persName xml:lang="de">Chlestakow</persName>
+          </person>
+          <person xml:id="sluga" sex="MALE">
+            <persName>Слуга</persName>
+            <persName xml:lang="de">Kellner</persName>
+          </person>
+          <person xml:id="mishka" sex="MALE">
+            <persName>Мишка</persName>
+            <persName xml:lang="de">Mischka</persName>
+          </person>
+          <person xml:id="derzhimorda" sex="MALE">
+            <persName>Держиморда</persName>
+            <persName xml:lang="de">Derschimorda</persName>
+          </person>
+          <personGrp xml:id="kuptsy" sex="MALE">
+            <name>Купцы</name>
+            <name xml:lang="de">Kaufleute</name>
+          </personGrp>
+          <person xml:id="odin_iz_kuptsov" sex="MALE">
+            <persName>Один из купцов</persName>
+            <persName xml:lang="de">Einer der Kaufleute</persName>
+          </person>
+          <person xml:id="slesarsha" sex="FEMALE">
+            <persName>Слесарша</persName>
+            <persName xml:lang="de">Schlossersfrau</persName>
+          </person>
+          <person xml:id="unter-ofitsersha" sex="FEMALE">
+            <persName>Унтер-офицерша</persName>
+            <persName xml:lang="de">Unteroffiziersfrau</persName>
+          </person>
+          <person xml:id="golos_jamschika" sex="MALE">
+            <persName>Голос ямщика</persName>
+            <persName xml:lang="de">Stimme des Kutschers</persName>
+          </person>
+          <person xml:id="rastakovskij" sex="MALE">
+            <persName>Растаковский</persName>
+            <persName xml:lang="de">Rastakowskij</persName>
+          </person>
+          <person xml:id="korobkin" sex="MALE">
+            <persName>Коробкин</persName>
+            <persName xml:lang="de">Korobkin</persName>
+          </person>
+          <person xml:id="zhena_korobkina" sex="FEMALE">
+            <persName>Жена Коробкина</persName>
+            <persName xml:lang="de">Frau Korobkin</persName>
+          </person>
+          <person xml:id="ljuljukov" sex="MALE">
+            <persName>Люлюков</persName>
+            <persName xml:lang="de">Ljuljukow</persName>
+          </person>
+          <person xml:id="zhena_luki_lukicha" sex="FEMALE">
+            <persName>Жена Луки Лукича</persName>
+            <persName xml:lang="de">Die Frau des Schulinspektors</persName>
+          </person>
+          <personGrp xml:id="mnogie_iz_gostej" sex="UNKNOWN">
+            <name>Многие из гостей</name>
+            <name xml:lang="de">Viele der Gäste</name>
+          </personGrp>
+          <person xml:id="gostja" sex="FEMALE">
+            <persName>Гостья</persName>
+            <persName xml:lang="de">Eine Dame</persName>
+          </person>
+          <person xml:id="odna_iz_dam" sex="FEMALE">
+            <persName>Одна из дам</persName>
+            <persName xml:lang="de">Eine der Damen</persName>
+          </person>
+          <person xml:id="zhandarm" sex="MALE">
+            <persName>Жандарм</persName>
+            <persName xml:lang="de">Gensdarm</persName>
+          </person>
+          <listRelation type="personal">
+            <relation name="parent_of" active="#anna_andreevna #gorodnichij" passive="#marja_antonovna"/>
+            <relation name="associated_with" active="#sluga" passive="#gorodnichij"/>
+            <relation name="spouses" mutual="#anna_andreevna #gorodnichij"/>
+            <relation name="associated_with" active="#osip" passive="#hlestakov"/>
+            <relation name="spouses" mutual="#zhena_luki_lukicha #luka_lukich"/>
+            <relation name="spouses" mutual="#zhena_korobkina #korobkin"/>
+          </listRelation>
+        </listPerson>
+      </particDesc>
+      <textClass>
+        <keywords>
+          <term type="genreTitle">Comedy</term>
+        </keywords>
+        <classCode scheme="http://www.wikidata.org/entity/">Q40831</classCode>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <listChange>
+        <change when="2017-03-31">(ds) convert from source</change>
+        <change when="2017-03-31">(gg) change Zemljanika and ArtemijFilippovich to
+          artemij_filippovich_zemljanika, Ljapkin-Tjapkin and AmmosFedorovich to
+          ammos_fedorovich_ljapkin_tjapkin</change>
+        <change when="2017-05-30">(ff) add missing castGroups to castList; normalise
+          punctuation</change>
+        <change when="2017-06-04">(to) gender</change>
+        <change when="2017-07-10">(ff) formalities</change>
+        <change when="2018-02-16">(ff) correct speaker tags in monologues</change>
+        <change when="2018-04-07">(zh) group tag</change>
+        <change when="2018-06-01">(ff) lowercase IDs</change>
+        <change when="2019-02-27">(ff) reformat stage directions, add some missing text</change>
+      </listChange>
+    </revisionDesc>
+  </teiHeader>
+</TEI>

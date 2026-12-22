@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="ENG18400" xml:lang="en">
+<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>The Life and Adventures of Michael Armstrong : ELTeC edition</title>
+				<author ref="viaf:34551336">Trollope, Frances Milton (1780-1863)</author>
+				<respStmt>
+					<resp>ELTeC conversion</resp>
+					<name>Lou Burnard</name>
+				</respStmt>
+				
+			</titleStmt>
+			<extent>
+				<measure unit="words">207300</measure><measure unit="pages">387</measure>
+			</extent>
+			<publicationStmt><publisher ref="https://distant-reading.net">COST Action "Distant Reading for European Literary History" (CA16204)</publisher><distributor ref="https://zenodo.org/communities/eltec/">Zenodo.org</distributor><date when="2019-11-09"/><availability><licence target="https://creativecommons.org/licenses/by/4.0/"/></availability><ref type="doi" target="https://doi.org/10.5281/zenodo.3462435"/><!--Published as part of ELTeC 22 Nov 2018--></publicationStmt>
+			<sourceDesc><bibl type="printSource">
+							<title>The Life and Adventures of Michael Armstrong, the Factory Boy</title>
+							<author>Frances Trollope</author>
+							<publisher>London: Henry Colburn, Great Marlborough Street</publisher>
+							<date>1840</date>
+						</bibl></sourceDesc>
+		</fileDesc>
+		<encodingDesc n="eltec-1">
+			<p/>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="eng">English</language>
+			</langUsage>
+			<textDesc>
+				<authorGender xmlns="http://distantreading.net/eltec/ns" key="F"/>
+				<size xmlns="http://distantreading.net/eltec/ns" key="long"/>
+				<reprintCount xmlns="http://distantreading.net/eltec/ns" key="low"/>
+				<timeSlot xmlns="http://distantreading.net/eltec/ns" key="T1"/>
+			</textDesc>
+		</profileDesc>
+		<revisionDesc><change when="2019-11-09">Checked by releaseChecker script</change>
+			<change when="2018-08-12">LB convert from HTML to ELTeC-1; add header</change>
+			
+		</revisionDesc>
+	</teiHeader>
+</TEI>

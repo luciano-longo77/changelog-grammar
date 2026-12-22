@@ -133,28 +133,32 @@ def _rapporto(registrate, saltate, presenti):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]
-    if len(a) >= 3 and a[0] in ('--git', '--log'):
-        if a[0] == '--git':
-            testo = subprocess.run(['git', '-C', a[1]] + COMANDO_GIT[1:] + a[3:4], capture_output=True, text=True,
-                                   encoding='utf-8', check=True).stdout
+    try:
+        a = sys.argv[1:]
+        if len(a) >= 3 and a[0] in ('--git', '--log'):
+            if a[0] == '--git':
+                testo = subprocess.run(['git', '-C', a[1]] + COMANDO_GIT[1:] + a[3:4], capture_output=True, text=True,
+                                       encoding='utf-8', check=True).stdout
+            else:
+                with open(a[1], encoding='utf-8') as f:
+                    testo = f.read()
+            d = etree.parse(a[2])
+            esito = da_log(d, testo)
+            d.write(a[2], xml_declaration=True, encoding='UTF-8')
+            _rapporto(*esito)
+        elif len(a) >= 3:
+            with open(a[0], encoding='utf-8') as f:
+                msg = f.read()
+            if len(a) > 3:
+                d = etree.parse(a[3])
+                c = genera(msg, a[1], a[2], {e.get(X + 'id') for e in d.iter(T + 'change')})
+                registra(d, c)
+                d.write(a[3], xml_declaration=True, encoding='UTF-8')
+            else:
+                c = genera(msg, a[1], a[2])
+            print(etree.tostring(c, encoding='unicode', pretty_print=True))
         else:
-            with open(a[1], encoding='utf-8') as f:
-                testo = f.read()
-        d = etree.parse(a[2])
-        esito = da_log(d, testo)
-        d.write(a[2], xml_declaration=True, encoding='UTF-8')
-        _rapporto(*esito)
-    elif len(a) >= 3:
-        with open(a[0], encoding='utf-8') as f:
-            msg = f.read()
-        if len(a) > 3:
-            d = etree.parse(a[3])
-            c = genera(msg, a[1], a[2], {e.get(X + 'id') for e in d.iter(T + 'change')})
-            registra(d, c)
-            d.write(a[3], xml_declaration=True, encoding='UTF-8')
-        else:
-            c = genera(msg, a[1], a[2])
-        print(etree.tostring(c, encoding='unicode', pretty_print=True))
-    else:
-        raise SystemExit(__doc__)
+            raise SystemExit(__doc__)
+    except (etree.XMLSyntaxError, OSError, ValueError, subprocess.CalledProcessError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)

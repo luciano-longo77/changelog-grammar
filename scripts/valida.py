@@ -127,6 +127,10 @@ def rapporto(esiti):
 if __name__ == '__main__':
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    esiti = valida(*sys.argv[1:4])
+    try:
+        esiti = valida(*sys.argv[1:4])
+    except (etree.XMLSyntaxError, OSError, ValueError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)
     print(rapporto(esiti))
     sys.exit(1 if any(e[0] != 'warning' for e in esiti) else 0)

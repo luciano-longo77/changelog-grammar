@@ -8,6 +8,7 @@ Configurazione propria del Castello (§5.4):
  - le voci fino al 31 luglio 2026 (tag Git v1.0.0-beta) formano la release 1.0.0, le altre la lista aperta.
 """
 import sys
+from lxml import etree
 import converti_tei
 
 WORKFLOW = {'#workflow-validazione': 'controllo', '#workflow-aggiunta': 'aggiunta',
@@ -23,4 +24,8 @@ def main(src, mappa, out):
 if __name__ == '__main__':
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
-    main(*sys.argv[1:4])
+    try:
+        main(*sys.argv[1:4])
+    except (etree.XMLSyntaxError, OSError, ValueError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)

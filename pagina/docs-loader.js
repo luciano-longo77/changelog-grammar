@@ -8,7 +8,8 @@ const DOCS = [
     { id: 'regole', titolo: 'Le regole', path: 'docs/regole.html' },
     { id: 'sintassi', titolo: 'Sintassi della voce', path: 'docs/sintassi-della-voce.html' },
     { id: 'scheda', titolo: 'Scheda del repository', path: 'docs/scheda.html' },
-    { id: 'pubblicazione', titolo: 'Guida alla pubblicazione', path: 'docs/pubblicazione.html' }
+    { id: 'pubblicazione', titolo: 'Guida alla pubblicazione', path: 'docs/pubblicazione.html' },
+    { id: 'prove', titolo: 'Prove di falsificabilità e tenuta', path: 'docs/prove.html' }
 ];
 
 let currentDocId = null;
@@ -77,7 +78,8 @@ function processLinks(html) {
         'docs/regole.md': '#regole',
         'docs/sintassi-della-voce.md': '#sintassi',
         'docs/scheda.md': '#scheda',
-        'docs/pubblicazione.md': '#pubblicazione'
+        'docs/pubblicazione.md': '#pubblicazione',
+        'docs/prove.md': '#prove'
     };
 
     // Regex per trovare anchor tag

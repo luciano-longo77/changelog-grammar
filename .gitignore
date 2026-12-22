@@ -1,2 +1,3 @@
 __pycache__/
 _site/
+tests/browser/node_modules/

@@ -36,6 +36,13 @@
               </sch:rule>
             </constraint>
           </constraintSpec>
+          <constraintSpec ident="data" scheme="schematron">
+            <constraint>
+              <sch:rule context="tei:revisionDesc//tei:change[@when] | tei:revisionDesc/tei:listChange/tei:desc/tei:date[@when]">
+                <sch:assert test="@when castable as xs:date or @when castable as xs:dateTime or @when castable as xs:gYearMonth or @when castable as xs:gYear">La data <sch:value-of select="@when"/> non è una data valida: @when ha la forma AAAA, AAAA-MM, AAAA-MM-GG o AAAA-MM-GGThh:mm:ss.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
           <attList>
             <attDef ident="when" mode="change" usage="req"/>
             <attDef ident="who" mode="change" usage="req"/>
@@ -102,6 +109,11 @@
               <sch:rule context="tei:revisionDesc">
                 <sch:assert test="every $c in tei:change satisfies false()">Le voci non stanno sciolte nel registro: ciascuna appartiene a una release o alla lista aperta.</sch:assert>
                 <sch:assert test="count(tei:listChange[@type='aperta']) le 1">Il registro ha al massimo una lista aperta.</sch:assert>
+              </sch:rule>
+              <!-- anche una voce racchiusa in un listChange senza tipo, a qualunque livello, deve stare in una
+                   release o nella lista aperta; un tipo non previsto lo segnala già attributi -->
+              <sch:rule context="tei:revisionDesc//tei:listChange//tei:change">
+                <sch:assert test="not(ancestor::tei:listChange[not(@type)])">La voce sta in un listChange senza @type, o dentro un contenitore senza @type: ciascuna voce appartiene a una release o alla lista aperta, che stanno direttamente nel registro.</sch:assert>
               </sch:rule>
             </constraint>
           </constraintSpec>

@@ -316,7 +316,8 @@ def normalizza_tei(d):
             usati[c.get(X + 'id')] = 1
     for c in reversed(voci):
         if not c.get(X + 'id'):
-            w = c.get('when') or 'senza-data'; n = 1; xid = 'ch-' + w
+            # dalla data si tiene il giorno: l'ora («T00:00:00Z») renderebbe l'xml:id non valido
+            w = re.sub(r'[^\w.-]', '-', (c.get('when') or 'senza-data')[:10]); n = 1; xid = 'ch-' + w
             while xid in usati:
                 n += 1; xid = 'ch-%s-%d' % (w, n)
             c.set(X + 'id', xid); usati[xid] = 1
@@ -347,8 +348,13 @@ def converti(testo, formato='auto', mappa=None, agenti=(), titolo=None, fonte='i
         formato = riconosci(testo)
     if formato == 'tei':
         d = etree.ElementTree(etree.fromstring(testo.encode('utf-8') if isinstance(testo, str) else testo))
-        return d, normalizza_tei(d), formato
+        rapporto = normalizza_tei(d)
+        if not rapporto:
+            raise ValueError('Nessuna voce nel <revisionDesc> del documento TEI.')
+        return d, rapporto, formato
     voci, release, titolo_letto = {'git': leggi_git, 'kac': leggi_kac, 'testo': leggi_testo}[formato](testo)
+    if not voci:
+        raise ValueError('Nessuna voce riconosciuta nell\'ingresso (formato %s).' % formato)
     d, rapporto = costruisci(voci, release, mappa, Agenti(agenti), titolo or titolo_letto or 'Registro delle modifiche',
                              fonte, formato)
     return d, rapporto, formato
@@ -391,4 +397,8 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (etree.XMLSyntaxError, OSError, ValueError) as e:  # ingresso illeggibile: messaggio chiaro, nessuna uscita
+        print('errore: %s' % e, file=sys.stderr)
+        sys.exit(2)

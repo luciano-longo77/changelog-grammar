@@ -56,7 +56,7 @@
               <sch:rule context="tei:revisionDesc//tei:ptr[@type='sostituisce']">
                 <sch:let name="tg" value="@target"/>
                 <sch:let name="prec" value="//tei:revisionDesc//tei:change[concat('#', @xml:id) = $tg]"/>
-                <sch:assert test="$prec and xs:date($prec/@when) le xs:date(ancestor::tei:change/@when)">La decisione rivista punta a una voce precedente che resta nel registro.</sch:assert>
+                <sch:assert test="$prec and (if (substring($prec/@when, 1, 10) castable as xs:date and substring(ancestor::tei:change/@when, 1, 10) castable as xs:date) then xs:date(substring($prec/@when, 1, 10)) le xs:date(substring(ancestor::tei:change/@when, 1, 10)) else true())">La decisione rivista punta a una voce precedente che resta nel registro.</sch:assert>
               </sch:rule>
             </constraint>
           </constraintSpec>
